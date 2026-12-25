@@ -20,8 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Show cameras and LiDARs" href="sensors.html" />
-    <link rel="prev" title="Reading Real vs Simulated" href="../screens/real-and-simulated.html" /> 
+    <link rel="next" title="Reading the Robot view" href="../screens/robot.html" />
+    <link rel="prev" title="Your first test" href="../tutorials/first-test.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -43,23 +43,10 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
-<ul>
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
-<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Use Crucible with your robot</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#add-the-ros-packages">1. Add the ROS packages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-the-extension">2. Install the extension</a></li>
@@ -69,16 +56,36 @@
 <li class="toctree-l2"><a class="reference internal" href="#next">Next</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
 <li class="toctree-l1"><a class="reference internal" href="match-the-real-robot.html">Match the simulation to the real robot</a></li>
-<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change</a></li>
-<li class="toctree-l1"><a class="reference internal" href="agents.html">Work with an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change before you share it</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
@@ -109,10 +116,11 @@
              
   <section id="use-crucible-with-your-robot">
 <h1>Use Crucible with your robot<a class="headerlink" href="#use-crucible-with-your-robot" title="Link to this heading"></a></h1>
-<p>You need a ROS 2 workspace with a robot model (URDF or xacro).</p>
+<p>This takes you from your own ROS 2 project to seeing your robot move in simulation.</p>
+<p><strong>You need</strong> a ROS 2 workspace with a robot model (a URDF or xacro file). If you have only CAD files, <a class="reference internal" href="#start-from-cad-files">make a model from them</a> after step 2.</p>
 <section id="add-the-ros-packages">
 <h2>1. Add the ROS packages<a class="headerlink" href="#add-the-ros-packages" title="Link to this heading"></a></h2>
-<p>Put <code class="docutils literal notranslate"><span class="pre">ros2/</span></code> in your workspace’s <code class="docutils literal notranslate"><span class="pre">src</span></code> folder, then:</p>
+<p>Crucible has two parts. The first runs beside your robot’s code. Put Crucible’s <code class="docutils literal notranslate"><span class="pre">ros2/</span></code> folder in your workspace’s <code class="docutils literal notranslate"><span class="pre">src</span></code> folder, then:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>-y
 colcon<span class="w"> </span>build
 </pre></div>
@@ -120,6 +128,7 @@ colcon<span class="w"> </span>build
 </section>
 <section id="install-the-extension">
 <h2>2. Install the extension<a class="headerlink" href="#install-the-extension" title="Link to this heading"></a></h2>
+<p>The second part is the extension for VS Code. In Crucible’s folder:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>extension
 npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>package
 code<span class="w"> </span>--install-extension<span class="w"> </span>crucible-*.vsix
@@ -128,7 +137,7 @@ code<span class="w"> </span>--install-extension<span class="w"> </span>crucible-
 </section>
 <section id="say-where-ros-is">
 <h2>3. Say where ROS is<a class="headerlink" href="#say-where-ros-is" title="Link to this heading"></a></h2>
-<p>Open your project, and set these in VS Code’s settings:</p>
+<p>Open your project in VS Code. Then open the settings, search for <code class="docutils literal notranslate"><span class="pre">crucible</span></code>, and fill these in. The last two are only for ROS in Docker.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Setting</p></th>
@@ -150,8 +159,9 @@ code<span class="w"> </span>--install-extension<span class="w"> </span>crucible-
 </section>
 <section id="set-up-the-project">
 <h2>4. Set up the project<a class="headerlink" href="#set-up-the-project" title="Link to this heading"></a></h2>
-<p>Run <strong>Crucible: Set Up This Project</strong>. It writes a <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder from your robot model, and asks for anything the model needs, such as which size of arm it is. Check the lines marked <code class="docutils literal notranslate"><span class="pre">CHECK</span></code>.</p>
-<p>Without VS Code, give the model’s options yourself: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">crucible_core</span> <span class="pre">crucible</span> <span class="pre">init</span> <span class="pre">.</span> <span class="pre">--arg</span> <span class="pre">ur_type:=ur5e</span></code>.</p>
+<p>Run <strong>Crucible: Set Up This Project</strong>. It reads your robot model and writes a <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder, which holds your settings and tests. If the model has options, such as the size of an arm, it asks.</p>
+<p>Then open <code class="docutils literal notranslate"><span class="pre">.crucible/config.yaml</span></code> and look at each line marked <code class="docutils literal notranslate"><span class="pre">CHECK</span></code>. Those are guesses that only you can confirm.</p>
+<p>Without VS Code, run this instead, with your model’s options: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">crucible_core</span> <span class="pre">crucible</span> <span class="pre">init</span> <span class="pre">.</span> <span class="pre">--arg</span> <span class="pre">ur_type:=ur5e</span></code>.</p>
 </section>
 <section id="start-from-cad-files">
 <h2>Start from CAD files<a class="headerlink" href="#start-from-cad-files" title="Link to this heading"></a></h2>
@@ -170,7 +180,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>crucible_core<span class=
 </section>
 <section id="next">
 <h2>Next<a class="headerlink" href="#next" title="Link to this heading"></a></h2>
-<p>Run your <a class="reference internal" href="../tutorials/first-simulation.html"><span class="std std-doc">first simulation</span></a>, or see what each file in <a class="reference internal" href="../reference/crucible-folder.html"><span class="std std-doc">the <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</span></a> holds.</p>
+<p>Run <a class="reference internal" href="../tutorials/first-simulation.html"><span class="std std-doc">your first simulation</span></a>. Or see what each file in <a class="reference internal" href="../reference/crucible-folder.html"><span class="std std-doc">the <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</span></a> holds.</p>
 </section>
 </section>
 
@@ -178,8 +188,8 @@ ros2<span class="w"> </span>run<span class="w"> </span>crucible_core<span class=
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../screens/real-and-simulated.html" class="btn btn-neutral float-left" title="Reading Real vs Simulated" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="sensors.html" class="btn btn-neutral float-right" title="Show cameras and LiDARs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../tutorials/first-test.html" class="btn btn-neutral float-left" title="Your first test" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../screens/robot.html" class="btn btn-neutral float-right" title="Reading the Robot view" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

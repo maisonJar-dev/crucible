@@ -1,0 +1,32 @@
+# Crucible
+
+> Crucible lets you watch, test and debug a ROS 2 robot without leaving VS Code. Your code is on the left. On the right is your robot in 3D, moving live, with every joint, sensor and test beside it.
+
+Every page in one file: https://maisonjar-dev.github.io/crucible/llms-full.txt
+
+## Pages
+
+- [Your first simulation](https://maisonjar-dev.github.io/crucible/tutorials/first-simulation.html)
+- [Your first test](https://maisonjar-dev.github.io/crucible/tutorials/first-test.html)
+- [Use Crucible with your robot](https://maisonjar-dev.github.io/crucible/guides/set-up.html)
+- [Reading the Robot view](https://maisonjar-dev.github.io/crucible/screens/robot.html)
+- [Reading Diagnostics](https://maisonjar-dev.github.io/crucible/screens/diagnostics.html)
+- [Reading the Topic Graph](https://maisonjar-dev.github.io/crucible/screens/topic-graph.html)
+- [Reading Control Loops](https://maisonjar-dev.github.io/crucible/screens/control-loops.html)
+- [Reading State Machines](https://maisonjar-dev.github.io/crucible/screens/state-machines.html)
+- [Reading Log Analysis](https://maisonjar-dev.github.io/crucible/screens/log-analysis.html)
+- [Reading Real vs Simulated](https://maisonjar-dev.github.io/crucible/screens/real-and-simulated.html)
+- [Show cameras and LiDARs](https://maisonjar-dev.github.io/crucible/guides/sensors.html)
+- [Add control loops and watchdogs](https://maisonjar-dev.github.io/crucible/guides/loops-and-watchdogs.html)
+- [Tune a control loop](https://maisonjar-dev.github.io/crucible/guides/tune-gains.html)
+- [Follow your state machines](https://maisonjar-dev.github.io/crucible/guides/state-machines.html)
+- [Match the simulation to the real robot](https://maisonjar-dev.github.io/crucible/guides/match-the-real-robot.html)
+- [Check a change before you share it](https://maisonjar-dev.github.io/crucible/guides/check-a-change.html)
+- [Connect your agent](https://maisonjar-dev.github.io/crucible/agents/connect.html)
+- [What to ask an agent](https://maisonjar-dev.github.io/crucible/agents/what-to-ask.html)
+- [Instructions for agents](https://maisonjar-dev.github.io/crucible/agents/instructions.html)
+- [Agent tools](https://maisonjar-dev.github.io/crucible/agents/tools.html)
+- [Words used here](https://maisonjar-dev.github.io/crucible/reference/words.html)
+- [The `.crucible` folder](https://maisonjar-dev.github.io/crucible/reference/crucible-folder.html)
+- [Scenario steps and scoring](https://maisonjar-dev.github.io/crucible/reference/scenarios.html)
+- [`twin.yaml`](https://maisonjar-dev.github.io/crucible/reference/twin.html)

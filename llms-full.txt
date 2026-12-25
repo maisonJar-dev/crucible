@@ -1,0 +1,1149 @@
+# Crucible
+
+**Crucible lets you watch, test and debug a ROS 2 robot without leaving VS Code.** Your code is on the left. On the right is your robot in 3D, moving live, with every joint, sensor and test beside it.
+
+Change some code, press a button, and see what the robot does with it. If something goes wrong, Crucible shows which part failed, when it failed, and what happened just before.
+
+![A simulated robot in Crucible, with its camera, LiDAR points and readings](images/robot.png)
+
+## What you can use it for
+
+| You want to… | How Crucible helps |
+| --- | --- |
+| [Try new code before it touches the robot](tutorials/first-simulation.md) | Runs your robot in simulation, with your own controllers and code |
+| [Know that a change broke nothing](tutorials/first-test.md) | Plays motion tests that you write, and scores each one |
+| [Find out why a run failed](screens/log-analysis.md) | Records every test, so you can go back to the exact moment |
+| [Know whether a joint is too weak or about to break](screens/robot.md) | Compares its load with its limits, live, and breaks it in simulation if you push too far |
+| [Fix an arm that shakes, overshoots or arrives late](guides/tune-gains.md) | Shows where it was told to go beside where it went, and finds better gains |
+| [See what the robot sees](guides/sensors.md) | Shows its cameras and LiDARs around the 3D robot |
+| [Follow what your code is thinking](guides/state-machines.md) | Draws your state machines, with the current state lit up |
+| [Trust your simulation](guides/match-the-real-robot.md) | Compares it with a recording of the real robot, then tunes it to match |
+| [Let an AI agent test its own work](agents/connect.md) | Gives the agent the same tools that you have, in simulation only |
+
+## An example
+
+Say you changed how your robot's arm moves.
+
+1. You run a test that says "turn the arm to 120 degrees and hold it there".
+2. The arm swings past, comes back and stops short. The test fails, with a score of 50%.
+3. You open the recording and go to the moment it went wrong. The command was right, but the arm did not follow it well.
+4. You press **Tune gains**. Crucible tries many settings in simulation and shows you better ones.
+5. You copy them into your robot's settings file and run the test again. It passes.
+
+The real robot stayed on its stand the whole time.
+
+## Is it for my robot?
+
+It is made for any robot that runs ROS 2 and has a robot model (a URDF file): with wheels, an arm, or both. If you have only CAD files, Crucible [helps you make a model](guides/set-up.md#start-from-cad-files).
+
+Crucible does not drive your robot for you. It adds no navigation and no autonomy. From VS Code you can move only the simulated robot. A real one is only watched.
+
+New to some of the words? See [words used here](reference/words.md).
+
+## Start here
+
+- [Your first simulation](tutorials/first-simulation.md): see a robot move, drive it, and learn where to look
+- [Your first test](tutorials/first-test.md): run a test, break it on purpose, and find out why it failed
+- [Use Crucible with your robot](guides/set-up.md): what to install and how to set up your project
+
+## Understand each screen
+
+In Crucible, press the **?** at the top right of a screen to open its page.
+
+- [Robot](screens/robot.md): what the robot is doing, and which part is in trouble
+- [Diagnostics](screens/diagnostics.md): whether the ROS side is healthy
+- [Topic Graph](screens/topic-graph.md): which part of your code talks to which
+- [Control Loops](screens/control-loops.md): how well each motor does what it is told
+- [State Machines](screens/state-machines.md): what your code thinks it is doing
+- [Log Analysis](screens/log-analysis.md): what happened in a recorded run, and when
+- [Real vs Simulated](screens/real-and-simulated.md): whether you can trust your simulation
+
+## How to
+
+- [Show cameras and LiDARs](guides/sensors.md)
+- [Add control loops and watchdogs](guides/loops-and-watchdogs.md)
+- [Tune a control loop](guides/tune-gains.md)
+- [Follow your state machines](guides/state-machines.md)
+- [Match the simulation to the real robot](guides/match-the-real-robot.md)
+- [Check a change before you share it](guides/check-a-change.md)
+
+## For agents
+
+An AI agent such as Claude Code can use Crucible too. The first two pages are for you, and the last two are for the agent.
+
+- [Connect your agent](agents/connect.md): chat inside Crucible, or use an agent with its own window
+- [What to ask an agent](agents/what-to-ask.md): requests to copy, and what you get back
+- [Instructions for agents](agents/instructions.md): how to work with Crucible, written for the agent
+- [Agent tools](agents/tools.md): every tool, with its settings
+
+## Look things up
+
+- [Words used here](reference/words.md): node, topic, gain and others, in one line each
+- [The `.crucible` folder](reference/crucible-folder.md): what each settings file holds
+- [Scenario steps and scoring](reference/scenarios.md): everything a test can do, and what costs points
+- [`twin.yaml`](reference/twin.md): choose what is compared with the real robot
+
+
+# Your first simulation
+
+In about ten minutes you will start a simulated robot, drive it, push it, and learn where to look. Nothing here can move a real robot, so try anything you like.
+
+**Before you start:** open the project of a robot that Crucible is [set up for](../guides/set-up.md). If you have none, use the `demo` branch, which is ready to run.
+
+## 1. Start it
+
+Click the Crucible icon on the left edge of VS Code, then **Start simulation**. The **Robot** tab opens. The robot appears within about a minute.
+
+![The Robot view](../images/robot.png)
+
+## 2. Drive it
+
+Click the robot view once, then hold **W**, **A**, **S** or **D**. The robot moves only while you hold a key.
+
+Watch **Velocity** on the right. *Forward* is what the robot believes, and *Actual forward* is what the simulator knows to be true. If they differ while driving, the wheels are slipping.
+
+## 3. Push it
+
+Hold **Shift** and drag a part of the robot. The horizon dial at the top right tilts when the robot does.
+
+## 4. Look at a joint
+
+Click a joint in the list on the right to plot its torque and position. Green is fine, amber is near a limit, and red is over one.
+
+## 5. Slow it down
+
+Use the bar under the robot. Pick `0.25×` and push again, or press **Pause** and then **Step** to see 0.05 seconds at a time.
+
+## What you learned
+
+- The left side shows what your ROS code is doing. The right side shows what the robot is doing.
+- Colours mean the same on every screen: green is fine, amber needs a look, red is a problem, and grey means there is nothing to judge.
+
+**Next:** [your first test](first-test.md), or more about the [Robot view](../screens/robot.md).
+
+
+# Your first test
+
+A test, called a *scenario* here, is a list of moves and what should happen after each. For example: drive forward for two seconds, and end up about a metre further on. You will run one, make it fail on purpose, and find out why.
+
+## 1. Run it
+
+If a simulation is running, stop it with **Crucible: Stop Simulation**, because a test starts its own. Then run **Crucible: Run Scenario** and pick `first_test`. In the demo, pick `full_motion_check`.
+
+Each step appears in the corner of the robot view with its score. At the end you see **Passed** or **Failed**.
+
+## 2. Read the test
+
+Open the file with that name in `.crucible/scenarios`. A step looks like this:
+
+```yaml
+- drive: { velocity: 0.5, turn: 0.0, for: 2.0 }
+  expect: { distance: [0.9, 1.1] }
+```
+
+It says: drive at 0.5 m/s for 2 seconds, and expect to have moved between 0.9 and 1.1 metres.
+
+## 3. Make it fail
+
+Change an expected value to something wrong, such as `distance: [5, 6]`. Save, and run it again. The step turns red and says what was measured and what was expected.
+
+## 4. Find out why
+
+Run **Crucible: Analyze a Recording** and pick the run that failed. Click a mark on the strip above the plots to go to a problem. The 3D replay moves to the same moment.
+
+Now change your test back.
+
+## What you learned
+
+- A test fails for a reason you can see, at a moment you can go back to.
+- Every run is recorded, so you never need to catch a problem live.
+
+**Next:** every [step and scoring rule](../reference/scenarios.md), or how to [read Log Analysis](../screens/log-analysis.md).
+
+
+# Use Crucible with your robot
+
+This takes you from your own ROS 2 project to seeing your robot move in simulation.
+
+**You need** a ROS 2 workspace with a robot model (a URDF or xacro file). If you have only CAD files, [make a model from them](#start-from-cad-files) after step 2.
+
+## 1. Add the ROS packages
+
+Crucible has two parts. The first runs beside your robot's code. Put Crucible's `ros2/` folder in your workspace's `src` folder, then:
+
+```bash
+rosdep install --from-paths src -y
+colcon build
+```
+
+## 2. Install the extension
+
+The second part is the extension for VS Code. In Crucible's folder:
+
+```bash
+cd extension
+npm ci && npm run build && npm run package
+code --install-extension crucible-*.vsix
+```
+
+## 3. Say where ROS is
+
+Open your project in VS Code. Then open the settings, search for `crucible`, and fill these in. The last two are only for ROS in Docker.
+
+| Setting | Value |
+| --- | --- |
+| `crucible.setupFiles` | The files you source, such as `/opt/ros/jazzy/setup.bash` and `install/setup.bash`. Use full paths. |
+| `crucible.container` | The running container's name, if ROS runs in Docker |
+| `crucible.projectPath` | Your project's folder inside that container |
+
+## 4. Set up the project
+
+Run **Crucible: Set Up This Project**. It reads your robot model and writes a `.crucible` folder, which holds your settings and tests. If the model has options, such as the size of an arm, it asks.
+
+Then open `.crucible/config.yaml` and look at each line marked `CHECK`. Those are guesses that only you can confirm.
+
+Without VS Code, run this instead, with your model's options: `ros2 run crucible_core crucible init . --arg ur_type:=ur5e`.
+
+## Start from CAD files
+
+CAD files hold shapes but not how parts move, so this takes one step by hand.
+
+```bash
+ros2 run crucible_cad import_cad robot.step --output src/my_robot
+```
+
+Open `src/my_robot/robot.yaml` and set each joint's type, pivot, axis and limits. The file explains each value. Then:
+
+```bash
+ros2 run crucible_cad build_robot src/my_robot
+colcon build
+source install/setup.bash
+ros2 run crucible_core crucible init .
+```
+
+STL and OBJ files work too. Add `--unit` if they are not in millimetres. STEP files need `libocct-data-exchange-dev` and `libfontconfig-dev`, installed before you build Crucible.
+
+## Next
+
+Run [your first simulation](../tutorials/first-simulation.md). Or see what each file in [the `.crucible` folder](../reference/crucible-folder.md) holds.
+
+
+# Reading the Robot view
+
+**What it tells you:** what the robot is doing now, and which part is in trouble.
+
+![The Robot view](../images/robot.png)
+
+## Look here first
+
+1. **Is a part coloured amber or red?** That joint is near or over a limit. Hold the mouse over its row on the right to see why.
+2. **Is the horizon level?** If not, the robot is tilted.
+3. **Do *Forward* and *Actual forward* agree?** If not, the wheels are slipping. *Actual* exists only in simulation.
+
+## Colours of a joint
+
+| Colour | Meaning | What to do |
+| --- | --- | --- |
+| Green | Within its limits | Nothing |
+| Amber | At 90% of a limit or more. You can change this with `warn_at`. | Nothing, if it is meant to rest there. An arm lying on its stop is amber. |
+| Red | Past its range, too fast, over its torque, or pushing against its stop | Find out what sent it there |
+| Grey | No limits are set | Add them to `limits.yaml` |
+
+**Strain** builds while a joint pushes harder than its `max_torque`, and falls when it stops. At 100% the part breaks. A short push may be harmless. A long one is not.
+
+## Numbers of a joint
+
+`3.20 / 8.00 Nm` is the torque now and the most it should be. The line under it is the position and the speed.
+
+## During a test
+
+- The box at the top left shows each step and its score.
+- A see-through blue copy of a joint shows where it was told to go. A gap that stays open means the joint did not get there.
+
+## Cameras and LiDARs
+
+Pick a camera and tick LiDARs in the top right corner. A flat 2D scan is red. 3D points are coloured by height, from blue at the bottom to orange at the top. See [how to add yours](../guides/sensors.md).
+
+
+# Reading Diagnostics
+
+**What it tells you:** whether the ROS side of the robot is healthy.
+
+![Watchdogs in the Diagnostics panel](../images/diagnostics.png)
+
+## Look here first
+
+1. **Red boxes at the top** are problems that need fixing, such as a topic that nobody publishes.
+2. **Watchdogs** sorts the worst to the top.
+3. **Logs** shows warnings in amber and errors in red.
+
+## Topics
+
+| What you see | What it means |
+| --- | --- |
+| Green rate | Fast enough for the minimum you set |
+| Amber rate | Fast enough, but messages arrive unevenly |
+| Red rate | Too slow, silent, or the two ends cannot talk to each other |
+| Grey | No minimum rate is set, so there is nothing to judge |
+
+Click a topic for its newest message, its shape, and who publishes and subscribes to it.
+
+- **Jitter** is how unevenly messages arrive. For control commands it should be far smaller than the time between two messages.
+- **Age on arrival** is how old a message is when it gets here, on a real robot. A few milliseconds is normal. If it keeps growing, something cannot keep up. If it is negative, two computers' clocks disagree.
+
+**"0 subscribers"** on a command topic means that nobody is listening. The name is probably wrong at one end.
+
+## Watchdogs
+
+A watchdog is a timer that expects to hear something in time. The bar is the time it has left. **Tripped** means that time ran out, and `(2×)` counts how often. For a drive command, tripping after you let go of the keys is normal.
+
+## Coordinate frames
+
+Each line hangs under its parent. A frame that is missing or no longer *live* makes sensors appear in the wrong place, or not at all.
+
+
+# Reading the Topic Graph
+
+**What it tells you:** how information flows through your robot's code.
+
+![The Topic Graph](../images/topic-graph.png)
+
+Square boxes are nodes, and rounded ones are topics. Read it from left to right: a node publishes to a topic, and the nodes after it subscribe.
+
+## Look here first
+
+- **A node with no line to it** does not hear anything. Check the topic's name.
+- **A red topic** is too slow, silent, or has two ends that cannot talk to each other.
+- **Two nodes that publish the same command** will fight over the robot.
+
+Topics with nobody on one end are hidden at first, and a missing link is often just that. Tick **Show every topic** to find it.
+
+Click a box to light up what it is linked to, and to see the message's shape.
+
+
+# Reading Control Loops
+
+**What it tells you:** how well a motor does what it is told.
+
+![A move in Control Loops](../images/control-loops.png)
+
+**Target** is where the robot was told to go, and **Actual** is where it is. **You want Actual to reach Target quickly, stop there, and stay.**
+
+## What the shape tells you
+
+| What you see | What it usually means | What to try |
+| --- | --- | --- |
+| Actual climbs slowly and arrives late | Too little push | Raise P |
+| Actual passes the target, then comes back | Too much push, or too little braking | Lower P, or raise D |
+| Actual swings back and forth | P is too high, or there is a delay | Lower P |
+| Actual stops just short of the target | Friction or gravity that P alone cannot beat | Add a little I |
+| Actual climbs in a straight line, however far the target is | The motor is at its top speed | Nothing. Gains cannot fix it. |
+| Output is jagged and noisy | D reacts to sensor noise | Lower D, or filter the sensor |
+
+Change one gain at a time, and make the same move after each change. Or let Crucible [find better gains in simulation](../guides/tune-gains.md).
+
+## The numbers
+
+| Number | Meaning |
+| --- | --- |
+| Error now | Target minus actual |
+| Worst error | The largest during the last move. After a sudden jump of the target it is as big as the jump, which is normal. |
+| Overshoot | How far it went past the target |
+| Settled in | How long until it stayed close to the target: within the joint's tolerance, or 2% of the move |
+
+Press **Freeze** to hold the plots still. If your loop is missing, [add it](../guides/loops-and-watchdogs.md).
+
+
+# Reading State Machines
+
+**What it tells you:** what your robot's code thinks it is doing, and how it got there.
+
+![Three state machines](../images/state-machines.png)
+
+| What you see | What it means |
+| --- | --- |
+| Filled blue box | The state it is in now |
+| Red outline | A fault state |
+| Filled red box | It is in a fault state now |
+| Solid arrow with `3×` | A move that has happened three times |
+| Dashed arrow | A move that is allowed, but has not happened yet |
+| Red arrow | A move that happened, but is not allowed |
+
+## What to take away
+
+- **A red arrow is a bug**, either in your code or in the list of allowed moves in `config.yaml`.
+- **Read the changes from the bottom up** to see how it got into a fault. The state just before the fault is where to look in your code.
+- **"Stayed 0.0 s"** means that it left a state at once. Two states that keep swapping usually wait for conditions that are both true.
+- **Dashed arrows after testing** are moves that you have never tested.
+
+To show your own, see [how to follow your state machines](../guides/state-machines.md).
+
+
+# Reading Log Analysis
+
+**What it tells you:** what happened in a recorded run, when, and what led to it.
+
+![A recording in Log Analysis](../images/log-analysis.png)
+
+## Look here first
+
+1. **Go to the first mark on the strip.** Later problems are often caused by the first one.
+2. **Look at the half second before it.** Which value moved first?
+3. **Plot what the robot was told beside what it did.** If the command was already wrong, look in your code. If the command was right, look at the motor, the load or a limit.
+
+## Using it
+
+Run **Crucible: Analyze a Recording** and pick a run, or open any `.mcap` or `.db3` bag file. If ROS runs in a container, the file must be inside your project's folder.
+
+- Click a value on the left to plot it. Shift-click puts it on the last plot, whatever its scale.
+- Drag across a plot to zoom in, double-click to zoom out, and click to move to a moment. The 3D replay moves with it.
+- The strip on top marks problems: joints over their limits, breakages, collisions, missed steps, slow or silent topics, tripped watchdogs, faults and wrong moves of state machines, and errors in the logs.
+- Below it, each state machine shows which state it was in. Click a state to go to where it began.
+- **Compare with…** draws a second run over the first. Test runs are lined up at their first step.
+
+**Crucible: Start Recording** records a robot that is already running, simulated or real. It sends no commands.
+
+Camera images and point clouds are left out of recordings, because they would soon fill the disk.
+
+## Comparing two runs
+
+Compare a run that passed with one that failed. The moment where the lines separate is where to look. What happens after it is usually only a result.
+
+
+# Reading Real vs Simulated
+
+**What it tells you:** whether you can trust your simulation, and what is wrong with it if not.
+
+![A comparison before tuning](../images/match-before.png)
+
+## Look here first
+
+1. **The big percentage** is how closely the simulation behaves like the robot overall. As a rough guide, 90% or more is good and below 60% is poor.
+2. **The list on the left** shows which part is off, worst first. Click one to see its curves.
+3. **The curves** show how it is off. Blue is the real robot, and orange is the simulation. After tuning, green is the tuned simulation. **You want green on top of blue.**
+
+## What the shape tells you
+
+| Shape | What you see | What it usually means |
+| --- | --- | --- |
+| ![Shifted sideways](../images/shape-late.svg) | The same shape, shifted sideways | A delay |
+| ![Different flat tops](../images/shape-top-speed.svg) | A lower or higher flat top | The motor's top speed is wrong |
+| ![Different slopes](../images/shape-slope.svg) | A gentler or steeper slope | Motor strength, weight or friction is wrong |
+| ![Mirrored](../images/shape-mirrored.svg) | A mirror image | A motor or sensor is reversed. Fix it by hand. |
+| ![One line is flat](../images/shape-flat.svg) | One line moves, the other stays flat | Something is disconnected, or on another topic. Fix it by hand. |
+| ![Noise](../images/shape-fuzz.svg) | Small random fuzz in both | Vibration. Ignore it. |
+
+**Differences** says the same in words. Amber ones can be tuned. Red ones need a person.
+
+## The values after tuning
+
+![After tuning](../images/real-and-simulated.png)
+
+`0.6×` means 60% of what your robot model says. Read the **Note** before you trust a value:
+
+| Note | What it means |
+| --- | --- |
+| No note | The recording pins this value down well |
+| only roughly known | The right direction, but not an exact number |
+| no effect on these moves | The recording never tested it. Record a harder move. |
+
+The match **on moves kept aside** is the honest one, because tuning never saw them. If it did not improve, do not use the values.
+
+## What to take away
+
+- **What to trust.** If the arm matches 95%, test arm code in simulation with confidence. If the wheels match 50%, do not trust a driving test yet.
+- **What to fix.** Either the model, or the robot. A motor that used to match and no longer does may be worn, or the battery may be low.
+- **What to record next.** A value without effect needs a move that depends on it.
+
+To make a good recording, see [how to match the simulation](../guides/match-the-real-robot.md).
+
+
+# Show cameras and LiDARs
+
+See what your robot sees: its camera picture beside it, and its LiDAR points drawn around it.
+
+## See the sensors you have
+
+1. Start your robot or its simulation, and open the **Robot** view.
+2. In the top right corner, pick a camera and tick the LiDARs you want.
+
+There is nothing to set up for this. Crucible finds every camera and LiDAR topic by itself.
+
+**Are the points in the wrong place, or missing?** Crucible does not know where the sensor sits. Tell it, as below.
+
+## Tell Crucible about a sensor
+
+Add it to `.crucible/config.yaml`. The important part is `frame`: the link of your robot model that the sensor is mounted on.
+
+```yaml
+sensors:
+  cameras:
+    front: { topic: camera/image_raw, frame: camera_link }
+  lidars:
+    scanner: { topic: scan, frame: scanner_link }
+```
+
+With a `frame`, Crucible also **simulates** the sensor, so your code gets pictures and points in simulation. Leave `frame` out if your robot model already contains a simulated sensor.
+
+## Make the simulated sensor like yours
+
+```yaml
+sensors:
+  cameras:
+    front: { topic: camera/image_raw, frame: camera_link, size: [320, 240], fov: 70, hz: 10 }
+    heat: { topic: thermal/image_raw, frame: camera_link, thermal: true }
+  lidars:
+    scanner: { topic: scan, frame: scanner_link, fov: 240 }
+    top: { topic: points, frame: lidar_link, rows: 16, vertical_fov: 30, range: [0.1, 12], noise: true }
+```
+
+| Setting | What it means |
+| --- | --- |
+| `size`, `hz` | The picture's width and height, and pictures or scans per second |
+| `fov`, `vertical_fov` | How wide and how high it sees, in degrees |
+| `rows` | How many lines a LiDAR scans. More than one makes it 3D. |
+| `columns` | How many points are in each row |
+| `range` | The nearest and farthest distance it measures, in metres |
+| `noise` | Adds small errors, as a real sensor has |
+| `thermal` | The camera measures heat |
+
+## If something looks wrong
+
+- **The camera looks sideways.** It looks along its link's X axis, or along Z if the link's name contains `optical`.
+- **The temperatures are wrong.** Thermal cameras use different numbers. Say how to turn them into degrees Celsius: `thermal: { scale: 0.01, zero: -273.15 }`.
+- **Nothing is warm in simulation.** Give an object in your world the `gz-sim-thermal-system` plugin, with a temperature in kelvin. MuJoCo has no thermal camera.
+- **An object looks too simple in MuJoCo.** Its sensors see collision shapes, not detailed visuals.
+- **Replays show no pictures.** Recordings leave out pictures and 3D points, because they would soon fill the disk.
+
+To stay fast, Crucible reads sensors only while the view is visible, at most 10 times a second, and shows at most 20,000 points.
+
+
+# Add control loops and watchdogs
+
+A **control loop** keeps a motor on its target. A **watchdog** notices when something goes quiet. Crucible shows both live, so you can see a badly tuned motor or a lost connection at once.
+
+## What you get without doing anything
+
+Open **Crucible: Open Control Loops**, and **Watchdogs** in the Diagnostics panel. Crucible finds these by itself:
+
+- Loops of the standard ROS 2 controllers, such as `pid_controller` and `joint_trajectory_controller`
+- Where the robot was told to go, and where it went
+- The time limits of drive commands, such as `cmd_vel_timeout`, and those of `twist_mux`
+- Whatever your drivers report on `/diagnostics`
+
+If yours is there, you are done. If not, add it as below.
+
+## Add a control loop
+
+Tell Crucible where to read the target and the actual value. Both must be on a topic. In `.crucible/config.yaml`:
+
+```yaml
+loops:
+  left wheel:
+    target: { topic: wheel_commands, field: "velocity[left_wheel]" }
+    actual: { topic: joint_states, field: "velocity[left_wheel]" }
+    output: { topic: motor_status, field: left.pwm } # optional: how hard the motor is driven
+    node: motor_driver # optional: the node that holds the gains, such as p, i, d or kp
+```
+
+`field` is the value inside the message. If you are not sure of its name, guess: Crucible then lists the ones that the topic has.
+
+## Add a watchdog
+
+Name the topic, and how many seconds it may be quiet:
+
+```yaml
+watchdogs:
+  radio: { topic: radio/heartbeat, timeout: 0.5 }
+```
+
+You can add as many loops and watchdogs as you like.
+
+## Crucible's watchdogs only watch
+
+They do not stop a robot. **The watchdog that stops your real robot must run on the robot**, so that it still works when the laptop or the connection fails.
+
+You can test that one in simulation. End a `drive` step with `then: cut_commands`, and expect `stopped_within`. New projects already have this test, called `lost_commands`.
+
+**Next:** learn to [read the plots](../screens/control-loops.md), or [find better gains](tune-gains.md).
+
+
+# Tune a control loop
+
+If a motor shakes, overshoots or arrives late, its gains (P, I and D) are probably off. Finding good ones by hand takes many tries. Crucible does the trying for you, in simulation, and shows you the best ones.
+
+It never sends gains to a robot, and changes none of your files.
+
+## Start
+
+1. Start the simulation and open **Crucible: Open Control Loops**.
+2. Pick a loop that shows its gains, and press **Tune gains**.
+3. Wait. It opens several hidden simulators at once, so it takes several minutes. Stop your own simulation meanwhile to make it faster.
+
+**No robot at hand?** Open the folder `examples/shaky_arm` from Crucible's repository. Its arm shakes and stops short of where it should, on purpose. Tune the loop `arm_joint position`.
+
+A joint's own loop is moved about its range by itself. For any other loop, [name a scenario](#settings) that moves it.
+
+## Read the result
+
+**After** should reach **Target** sooner than **Before**, stop there, and stay.
+
+| You see | What to do |
+| --- | --- |
+| Settles sooner, little overshoot | Copy the gains into your robot's parameter file, then run your scenarios again |
+| Still does not settle | The gains are not the problem. Look for a weak motor, a delay or a wrong direction. |
+| No better gains were found | Keep the ones you have |
+| "It works much worse with gains 1.5 times stronger or weaker" | The loop is on the edge. Start with lower gains on the real robot. |
+| "At the end of its range" | Allow more in `gains.yaml`, if you trust it |
+| "Changing the gains changes nothing" | Your node reads its gains only when it starts. Make it use new parameter values while it runs. |
+
+## Before you use them on the real robot
+
+**Good gains in simulation are a starting point, not the answer.** A simulated sensor has no noise, and a real motor has play, friction and delay that the model may lack.
+
+- [Match the simulation to the real robot](match-the-real-robot.md) first. The tuner uses the values that you kept.
+- Begin with about half of P and D, lift the robot or clear the space around it, and keep the emergency stop at hand.
+- If the output looks jagged on the real robot, lower D.
+
+## How it chooses
+
+It scores each set of gains by how soon each move settles, how far it lags behind and how far it overshoots. A joint's `max_overshoot` in `limits.yaml` is kept to. Straining a joint costs extra, and so do strong gains: between two that do about as well, the weaker wins, because strong gains shake a real robot. The best sets are tried again with every gain 1.5 times stronger and weaker, and the one whose worst result is best wins.
+
+## What your loop needs
+
+- Its gains are ROS parameters named like `p`, `kp` or `gains.elbow.p`, and the node uses new values while it runs. Controllers such as `pid_controller` and `joint_trajectory_controller` do.
+- For a loop of your own, `node` is set in [its `loops` entry](loops-and-watchdogs.md).
+- Gains that live only inside a motor controller cannot be tuned here.
+
+## Settings
+
+Everything has a default. To change something, add `.crucible/gains.yaml`:
+
+```yaml
+loops:
+  arm_joint position:        # the name that Control Loops shows
+    scenario: arm_moves      # makes the moves to tune on
+    overshoot: 2             # percent of a move that is fine; 5 when left out
+    gains:
+      p: [1, 50]             # lowest and highest to try; by default up to 10 times more or less
+      d: false               # leave this one alone
+at_once: 4                   # simulators side by side
+runs: 90                     # most simulations for one tuning
+simulator: mujoco            # instead of the one in config.yaml
+```
+
+
+# Follow your state machines
+
+If your robot's code has states, such as `IDLE`, `DRIVE` and `FAULT`, Crucible can draw them, light up the current one, and warn you about a change that should not happen.
+
+## 1. Publish the state
+
+Have your code send its state on a topic, as text or a number, **every time it changes**.
+
+A view that you open later must learn the state too. So use transient local durability, or send the state again regularly.
+
+## 2. Tell Crucible where it is
+
+In `.crucible/config.yaml`, list each state and where it may go next:
+
+```yaml
+state_machines:
+  robot:
+    topic: robot/state
+    field: data
+    states:
+      IDLE: [DRIVE]
+      DRIVE: [IDLE, FAULT]
+      FAULT: [IDLE]
+    faults: [FAULT] # shown in red
+```
+
+This says that `IDLE` may go only to `DRIVE`. If your code goes from `IDLE` straight to `FAULT`, Crucible shows a red arrow.
+
+- **Several state machines?** Add one entry for each, such as `robot`, `arm` and `gripper`. They are shown side by side.
+- **Does your code publish numbers?** Name them: `numbers: { 0: IDLE, 1: DRIVE, 2: FAULT }`.
+- **No rules?** Write `states` as a plain list, or leave it out.
+
+## 3. Watch it
+
+Run **Crucible: Open State Machines** and move the robot. To understand the diagram, see [reading state machines](../screens/state-machines.md).
+
+ROS 2 nodes with a lifecycle, and `ros2_control` controllers, are shown without any settings.
+
+## 4. Test it
+
+A test can check that your code goes to the right state in time. This one stops sending drive commands, and expects a fault within half a second:
+
+```yaml
+- drive: { velocity: 0.5, turn: 0.0, for: 2.0, then: cut_commands }
+  expect:
+    stopped_within: 1.0
+    states: { robot: { reach: FAULT, within: 0.5 } }
+- wait: 1.0
+  expect: { states: { robot: FAULT, arm: STOWED } }
+```
+
+The second step expects two machines to be in these states when it ends.
+
+`within` counts seconds from the start of the step, or from the moment that the commands stop. A step that misses its state scores nothing.
+
+
+# Match the simulation to the real robot
+
+A robot model is never quite right: the real arm is heavier, the wheels slip, or the motor is slower. This guide finds those differences and corrects the simulation, so that what works there also works on the robot.
+
+**You need** a recording of the real robot moving. Crucible only listens while you record.
+
+## 1. Record the real robot
+
+Run **Crucible: Start Recording**, and drive the robot your usual way. For a good recording:
+
+- Start and end at rest.
+- Move each joint on its own, slowly and then fast.
+- Drive straight, turn on the spot, and stop hard.
+
+Gentle moves say nothing about a motor's full strength, so include some hard ones, where it is safe.
+
+## 2. Compare
+
+Run **Crucible: Compare Real and Simulated**, and pick the recording. Crucible sends the same commands to the simulation. It then scores how well each joint, wheel and sensor matches, and names likely causes.
+
+To understand the screen, see [reading Real vs Simulated](../screens/real-and-simulated.md).
+
+## 3. Fix what only a person can
+
+Red differences are not about tuning. A motor may turn the wrong way, or a sensor may use other units. Correct those first.
+
+## 4. Tune
+
+Press **Tune**. Crucible looks for the motor strength, top speed, friction, grip, mass and delay that match best. This is slow, because it plays the recording again for each try. A 15-second recording took 10 minutes on a computer with 20 processor cores.
+
+It keeps the last 30% of the recording aside, and uses it to check the result fairly.
+
+## 5. Keep the result
+
+Compare the curves. If you like them, press **Use these values**. From then on every simulation uses them. They are saved in `.crucible/tuned.yaml`, and your robot's own files stay as they are.
+
+## In a terminal
+
+```bash
+ros2 run crucible_twin twin compare RECORDING
+ros2 run crucible_twin twin tune RECORDING... --check ANOTHER_RECORDING
+ros2 run crucible_twin twin keep RESULTS_FOLDER   # or: twin forget
+```
+
+To choose what is compared and tuned, see [`twin.yaml`](../reference/twin.md).
+
+## Limits
+
+- So far this has been tested only with a second simulated robot in place of a real one.
+- Two runs of the same simulation differ a little. Crucible names the signals where that limits the match.
+- `delay` is used only while comparing and tuning. Normal simulations do not add it.
+- How stiffly a position motor holds its target cannot be tuned.
+
+
+# Check a change before you share it
+
+One command builds your code, checks that its parts are connected, and runs all your motion tests. Use it before you share a change or put it on the robot.
+
+## Run it
+
+Run **Crucible: Check My Change**, or in a terminal:
+
+```bash
+ros2 run crucible_stages check --project .
+```
+
+It goes through these stages, and stops at the first one that fails:
+
+| Stage | Passes when |
+| --- | --- |
+| `build` | Your workspace builds, and its own tests pass |
+| `graph` | Every topic you listed exists, fits at both ends, and is fast enough |
+| `simulation` | Every scenario reaches its pass mark |
+| `hardware` | The same graph check passes on the real robot |
+
+## The hardware check
+
+It needs a person. Run **Crucible: Check the Real Robot**, or add `--hardware` to the command, and type `ARMED` when asked. It watches the robot and sends it no commands. It runs only after the same code has passed the other stages.
+
+## Check every change automatically
+
+On GitHub, add this to a workflow, and every change that someone proposes is tested:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: <owner>/crucible@main
+  with:
+    project: .
+```
+
+Anywhere else, run `ros2 run crucible_scenarios run --project .`. It ends with 0 for a pass, 1 for a fail, and 2 when the tests could not run.
+
+
+# Connect your agent
+
+With Crucible, an AI agent can start your simulated robot, move it, run your tests and read the recordings. So it can check its own work instead of only guessing that its code is right.
+
+**It cannot move a real robot.** No agent tool can do that. A real robot can only be watched.
+
+There are two ways to use an agent. Pick the one that suits you.
+
+## 1. Chat inside Crucible
+
+This is the quickest way, and the live robot stays in view.
+
+1. Install Claude Code on your computer and log in to it.
+2. Click the Crucible icon on the left edge of VS Code.
+3. Type in the **Agent** panel at the top, such as `Run every test and explain what fails`.
+
+Every tool the agent uses is listed, and you can open it to see the answer. **Stop** ends its work, and any test that it started.
+
+- To keep it from changing your files, choose **May only look and test**.
+- It works only inside the open folder and cannot run terminal commands.
+- It uses your own Claude Code login, which Crucible never sees.
+- If Crucible cannot find Claude Code, set `crucible.claudePath` in VS Code's settings.
+
+## 2. Use an agent with its own window
+
+1. Run **Crucible: Connect an Agent** and pick yours: Claude Code, Codex, Cursor or Gemini CLI.
+2. Crucible checks that the tools answer, and adds itself to the agent's settings file in your project. The rest of that file stays as it is.
+3. Restart the agent in your project's folder, and ask it to `check the robot's config`.
+
+VS Code's built-in chat finds the tools by itself. For any other agent that supports MCP, pick **Another agent…** and copy the settings it shows.
+
+| Agent | Settings file |
+| --- | --- |
+| Claude Code | `.mcp.json` |
+| Codex | `.codex/config.toml` |
+| Cursor | `.cursor/mcp.json` |
+| Gemini CLI | `.gemini/settings.json` |
+
+Only Claude Code has been tested so far.
+
+## If the agent does not see the tools
+
+- **Codex** reads its settings file only once you trust the project in Codex, and says nothing until then.
+- **Did you change a `crucible.*` setting?** Run **Crucible: Connect an Agent** again.
+- **Did a teammate share the file with you?** You need the same container name or folder as they have.
+
+**Next:** [what to ask an agent](what-to-ask.md).
+
+
+# What to ask an agent
+
+Ask in your own words. The agent works out which tools to use. These are requests to copy and change.
+
+## When something is wrong
+
+| Ask | What you get |
+| --- | --- |
+| `Is my robot healthy right now?` | Silent or slow topics, joints near their limits, and errors in the logs |
+| `Run break_the_arm and explain what broke.` | The score, the moment it broke, and what led to it |
+| `Why did the last run fail?` | The first problem in the recording, and the values just before it |
+| `The arm shakes when it stops. Find out why.` | How the arm followed its target, and which gain is the likely cause |
+
+## When you are writing code
+
+| Ask | What you get |
+| --- | --- |
+| `Make the robot stop when no command arrives for half a second. Test it.` | A code change, and a test that shows it works |
+| `Write a test that lifts the arm to 90 degrees and holds it for 3 seconds.` | A new file in `.crucible/scenarios`, and its first score |
+| `Check my change and fix whatever fails.` | Your code built and tested, with fixes until it passes |
+
+## When you want it to work better
+
+| Ask | What you get |
+| --- | --- |
+| `Tune arm_joint position and tell me what changed.` | Better gains, with before and after. This takes several minutes. |
+| `Compare the simulation with my newest recording of the real robot.` | What matches, what does not, and the likely causes |
+
+## Good habits
+
+- **Say what "good" means.** "Within 2 degrees, in under a second" beats "make it accurate".
+- **Ask for a test with each change.** Then you can run it again next month.
+- **Read what it changed.** A passing test shows only what that test covers.
+- **Decide on tuned values yourself.** The agent finds them, but does not apply them unless you ask.
+
+
+# Instructions for agents
+
+This page is written for an AI agent. If you are a person, you can paste it into your agent's instructions, such as `AGENTS.md` or `CLAUDE.md`.
+
+## What you are working with
+
+- Crucible gives you tools, over MCP, to simulate, move, test and study a ROS 2 robot.
+- The robot's settings and tests are in the `.crucible` folder of the project.
+- You can move only a simulated robot. The tools refuse a real one. Do not look for a way around that.
+
+## Rules
+
+1. Call `check_config` first. It lists the scenarios and joints, and any mistakes in the settings.
+2. After every code change, call `check_change`. It builds the code, checks the ROS graph and runs the scenarios. It stops at the first failure and says why.
+3. Do not say that something works unless a tool showed it. Say which scenario you ran, and its score.
+4. Do not lower a pass mark, widen an expected range or raise a joint limit to make a test pass, unless the person asked for that.
+5. Do not apply gains or tuned values without the person's agreement. Show them before and after.
+6. Only a person runs the hardware check.
+
+## Only one simulation at a time
+
+`run_scenario` and `check_change` start a simulator of their own. They refuse while another is running.
+
+- If you started it, call `simulation` with `action: stop` first.
+- If a person started it, ask them to stop it.
+
+`compare_with_real`, `tune_simulation` and `tune_gains` can run beside an open simulation.
+
+## Find out why something failed
+
+1. `run_scenario` with the scenario's name. Every run is recorded.
+2. `recording_summary` for the newest run. Start with the earliest problem, because later ones often follow from it.
+3. `recording_values` for the topic and field in question, over the second before that problem.
+4. Compare what the robot was told with what it did:
+   - The command was wrong: look in the code that sends it.
+   - The command was right, but the robot did not follow: look at the motor, the load, the gains or a limit.
+5. Change one thing, then run the same scenario again.
+
+## Improve a control loop
+
+1. `simulation` with `action: start`.
+2. `move_robot`, or for a single joint a scenario with `move_joint`.
+3. `control_loops` for the overshoot, settling time and error, and for the loop's exact name.
+4. `tune_gains` with that name. It takes several minutes and changes no file.
+5. Tell the person that gains found in simulation are a starting point for the real robot.
+
+## Write a scenario
+
+Put one file for each test in `.crucible/scenarios`. For example:
+
+```yaml
+name: arm_reaches_90_degrees
+world: flat
+steps:
+  - move_joint: { joint: arm_joint, to: 1.57 }
+  - wait: 3.0
+  - drive: { velocity: 0.5, turn: 0.0, for: 2.0 }
+    expect: { distance: [0.9, 1.1] }
+pass: { runs: 1 }
+```
+
+Joint positions are in radians, or metres for a joint that slides. Speeds are in m/s and rad/s. Body tilt is in degrees. For every step and what it can expect, see [scenario steps](../reference/scenarios.md).
+
+## Files
+
+| File | May you change it? |
+| --- | --- |
+| `.crucible/scenarios/*.yaml` | Yes, to add tests |
+| `.crucible/config.yaml` | Yes, when a topic, sensor, loop or state machine is missing. Then call `check_config`. |
+| `.crucible/limits.yaml` | Only when the person agrees. These say what the real robot can take. |
+| `.crucible/tuned.yaml`, `.crucible/results/` | No. Crucible writes them. |
+
+For every tool and its settings, see [agent tools](tools.md).
+
+
+# Agent tools
+
+These are the tools that Crucible offers over MCP. Settings in **bold** are needed. The others can be left out.
+
+## Look
+
+These change nothing. They work on a simulated robot and on a real one.
+
+| Tool | Settings | What it returns |
+| --- | --- | --- |
+| `check_config` | | Mistakes in the `.crucible` files, and the scenarios and joints they define |
+| `robot_status` | | Nodes, topic rates, joint health, IMU, speed, warnings and errors |
+| `control_loops` | `name`, `seconds` | Gains, error, overshoot and settling time. With a `name`, samples of that loop too |
+| `watchdogs` | `seconds` | Each watchdog and diagnostic, and which have tripped |
+| `state_machines` | `seconds` | The current state, allowed moves, recent changes, and moves that should not happen |
+
+`seconds` is how long to watch.
+
+## Move the simulated robot
+
+| Tool | Settings | What it does |
+| --- | --- | --- |
+| `simulation` | **`action`**: `start`, `stop`, `restart`, `pause`, `resume`, `step` or `speed` | Controls the simulator. `step` takes `seconds`, and `speed` takes `speed`, where 1 is real time. |
+| `move_robot` | `velocity` (m/s), `turn` (rad/s, left is positive), `pitch`, `roll` (degrees), `height` (m), `seconds` | Drives or tilts the robot, and measures how its loops followed |
+
+`stop` and `restart` work only on a simulation that the agent started. To move a single joint, write a scenario.
+
+## Test
+
+| Tool | Settings | What it does |
+| --- | --- | --- |
+| `run_scenario` | **`name`**, `runs` | Plays one test in a fresh simulation, and returns its score and what went wrong |
+| `check_change` | | Builds the code, checks the ROS graph and runs the tests. It stops at the first failure. |
+
+## Study recordings
+
+| Tool | Settings | What it returns |
+| --- | --- | --- |
+| `recordings` | | Every recorded run, newest first |
+| `recording_summary` | `recording` | What went wrong and when, how each loop followed its moves, and which values can be read |
+| `recording_values` | **`topic`**, **`field`**, `recording`, `start`, `end` | One value over time |
+
+Without `recording`, the newest is used.
+
+## Compare and tune
+
+These take several minutes and change none of your files. A person decides whether to use what they find.
+
+| Tool | Settings | What it returns |
+| --- | --- | --- |
+| `compare_with_real` | `recording` | How well the simulation matches a recording of the real robot, with likely causes |
+| `tune_simulation` | `recording`, `check` | Motor strength, friction, mass and other values that make the simulation match |
+| `tune_gains` | **`loop`** | Better gains for one control loop, with before and after |
+
+
+# Words used here
+
+## ROS 2
+
+| Word | What it means |
+| --- | --- |
+| Node | One running program of your robot, such as the one that reads the camera |
+| Topic | A named channel that nodes send messages on, such as `/cmd_vel` for drive commands |
+| Publish, subscribe | To send messages on a topic, and to receive them |
+| QoS | How a topic delivers its messages. If the two ends ask for different things, nothing arrives. |
+| Launch file | Starts all of your robot's nodes together |
+| URDF, xacro | The robot model: its parts, joints, sizes and weights |
+| TF, coordinate frame | Where each part of the robot is, compared with the others |
+| `ros2_control` | The part of ROS 2 that sends commands to motors |
+| Bag | A recording of topics |
+
+## Robots
+
+| Word | What it means |
+| --- | --- |
+| Joint | A part that turns or slides, such as an elbow or a wheel |
+| Torque | How hard a motor turns, in newton metres (Nm) |
+| Odometry | Where the robot thinks it is, worked out from its wheels |
+| IMU | The sensor that feels tilting, turning and shaking |
+| LiDAR | A sensor that measures distances with light |
+| Control loop | Code that compares where a motor is with where it should be, and corrects it many times a second |
+| Gains (P, I, D) | How strongly a control loop corrects. P pushes toward the target, I removes a small error that stays, and D brakes. |
+| Overshoot | How far a motor goes past its target before it comes back |
+| State machine | Code that is always in one named state, such as `IDLE` or `DRIVE`, with rules for moving between them |
+| Watchdog | A timer that raises the alarm when something it expects does not arrive in time |
+
+## Crucible
+
+| Word | What it means |
+| --- | --- |
+| Scenario | A motion test: a list of moves, and what should happen after each |
+| Pass mark | The lowest score with which a scenario passes |
+| Strain | How much a joint has been overloaded. At 100% it breaks, in simulation. |
+| Gazebo, MuJoCo | The two simulators that Crucible can use |
+| Tuned values | Corrections that make the simulation behave like your real robot |
+| Hardware check | Looks at a real robot's topics, without moving it |
+| MCP | The common way for AI agents to use other programs' tools |
+
+
+# The `.crucible` folder
+
+Everything that Crucible knows about your robot is in this folder of your project, as plain text files. Keep them in git, so that your whole team has the same settings and tests. **Crucible: Set Up This Project** makes the first ones.
+
+| File | What it holds |
+| --- | --- |
+| `config.yaml` | Model, launch file, simulator, command topics, sensors, minimum rates, control loops, watchdogs and state machines |
+| `limits.yaml` | Motion, speed, torque, break and precision values for each joint |
+| `scenarios/*.yaml` | One motion test per file, with its own pass mark |
+| `worlds/*.sdf` | Your own Gazebo worlds, if you have any |
+| `twin.yaml` | What to compare with the real robot, and what to tune. Optional. |
+| `tuned.yaml` | Tuned values that you chose to keep. Crucible writes it. |
+| `gains.yaml` | How to [tune your control loops](../guides/tune-gains.md#settings). Optional. |
+| `results/` | Scores and recordings. Keep it out of git. |
+
+## Simulators
+
+To simulate, your URDF needs a `ros2_control` block using `gz_ros2_control`. The package `crucible_test_robot` is a complete example.
+
+To use MuJoCo, set `simulator: mujoco` in `config.yaml`. It reads the same robot and worlds, so nothing else changes. Its collision shapes must be boxes, cylinders, spheres, or STL, OBJ or MSH meshes.
+
+
+# Scenario steps and scoring
+
+A scenario is a file in `.crucible/scenarios`. It lists steps, and what you expect of each:
+
+```yaml
+name: drive_and_reach
+world: flat
+steps:
+  - drive: { velocity: 0.5, turn: 0.0, for: 2.0 }
+    expect: { distance: [0.9, 1.1] }
+  - move_joint: { joint: arm_joint, to: 1.57 }
+pass: { runs: 1 }
+```
+
+New to this? Start with [your first test](../tutorials/first-test.md).
+
+## Steps
+
+| Step | Settings | What it can expect |
+| --- | --- | --- |
+| `drive` | `velocity`, `turn`, `for`, `then: cut_commands` | `distance`, `heading_change`, `stopped_within`, `tipped_over` |
+| `body` | `pitch`, `roll` (degrees), `height` (metres above normal), `for` | `pitch`, `roll`, `height`, `tipped_over` |
+| `move_joint` | `joint`, `to`, `for` | Uses the joint's precision values; also `position`, `error` |
+| `push` | `link`, `force` (newtons), `for` | `tipped_over`, `distance` |
+| `wait` | seconds | `pitch`, `roll`, `stopped_within`, `tipped_over` |
+
+Add `only_by_name: true` to a scenario that should run only when someone asks for it.
+
+Every step can also expect `states`, as in [Follow your state machines](../guides/state-machines.md).
+
+A range such as `[9, 11]` must contain the result. A single number is a maximum.
+
+## Scoring
+
+Each run gets a score out of 100. It is the share of steps completed, with part credit for near misses, minus:
+
+| What happened | Points |
+| --- | --- |
+| A joint goes red | 3 each time |
+| Strain | Up to 10 per joint |
+| A topic is too slow | 2 per topic |
+| A state machine makes a move that is not allowed | 10 each time |
+| A part hits the world | 30 each time. Wheels and whatever the robot stands on at the start are allowed. List feet and similar in `simulation.contact_links`. |
+| The robot tips over | 30 |
+| Something breaks | 30, and the scenario fails |
+
+If a test runs more than once, every run must reach the pass mark.
+
+
+# `twin.yaml`
+
+This file changes how Crucible [matches the simulation to your real robot](../guides/match-the-real-robot.md). You do not need it at first, because everything works without it. To change something, add `.crucible/twin.yaml`:
+
+```yaml
+simulator: mujoco            # tuned values are kept for each simulator
+robot_code: true             # false when your own code would send commands of its own during the replay
+replay: [cmd_vel, arm_controller/commands] # topics to send; by default, the commands in config.yaml
+real_names: { cmd_vel: robot/cmd_vel }     # when the real robot uses other topic names
+compare:
+  battery current: { topic: motor_status, field: amps, scale: 2.0, weight: 0.5 }
+  IMU turn rate y: false     # leave this one out
+tune:
+  payload: { kind: model_arg, of: payload_mass, range: [0, 5] }   # an argument of your xacro
+  arm damping: { kind: model, of: "joint[@name='arm']/dynamics@damping", range: [0, 2] }
+  wheels grip: false
+at_once: 4                   # simulators side by side
+runs: 120                    # most simulations for one tuning
+```
+
+| Kind | What it changes |
+| --- | --- |
+| `strength`, `top_speed` | Multiplies a joint's motor limits |
+| `mass`, `grip` | Multiplies a link's mass or friction with the ground |
+| `friction`, `damping` | Sets a joint's own |
+| `delay` | Seconds before a command arrives |
+| `model_arg` | Any argument of your xacro file |
+| `model` | Any number in the robot model, such as `joint[@name='arm']/origin@xyz[0]` |
+| `custom` | Anything, for a simulator of your own |
+
+`find_signals: false` and `find_values: false` use only what you list.
+
+**Another simulator:** set `program: python3 my_simulator.py`. Crucible runs it with the path of a JSON file that holds `commands` (each with `time`, `topic`, `type` and `message`), `start`, `length`, `values`, `delay` and `signals`. It writes `{"signals": {"NAME": {"times": [...], "values": [...]}}}` to the path in `out`, or `{"error": "why"}`.
+
+**Another way to tune:** set `tuner: my_module:my_function`. The function gets `problem.start`, `problem.ranges`, `problem.runs_left` and `problem.try_all([values, ...])`, which returns the difference that each set of values leaves. It returns the best value for each name.

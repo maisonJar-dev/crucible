@@ -43,12 +43,13 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
@@ -58,19 +59,31 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Add control loops and watchdogs</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Add control loops and watchdogs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-get-without-doing-anything">What you get without doing anything</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-a-control-loop">Add a control loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-a-watchdog">Add a watchdog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#crucible-s-watchdogs-only-watch">Crucible’s watchdogs only watch</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
 <li class="toctree-l1"><a class="reference internal" href="match-the-real-robot.html">Match the simulation to the real robot</a></li>
-<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change</a></li>
-<li class="toctree-l1"><a class="reference internal" href="agents.html">Work with an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change before you share it</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
@@ -101,27 +114,46 @@
              
   <section id="add-control-loops-and-watchdogs">
 <h1>Add control loops and watchdogs<a class="headerlink" href="#add-control-loops-and-watchdogs" title="Link to this heading"></a></h1>
-<p>Crucible finds these by itself:</p>
+<p>A <strong>control loop</strong> keeps a motor on its target. A <strong>watchdog</strong> notices when something goes quiet. Crucible shows both live, so you can see a badly tuned motor or a lost connection at once.</p>
+<section id="what-you-get-without-doing-anything">
+<h2>What you get without doing anything<a class="headerlink" href="#what-you-get-without-doing-anything" title="Link to this heading"></a></h2>
+<p>Open <strong>Crucible: Open Control Loops</strong>, and <strong>Watchdogs</strong> in the Diagnostics panel. Crucible finds these by itself:</p>
 <ul class="simple">
-<li><p>Loops from <code class="docutils literal notranslate"><span class="pre">pid_controller</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> and anything else that publishes a <code class="docutils literal notranslate"><span class="pre">control_msgs</span></code> state message.</p></li>
-<li><p>Where the robot was told to go and where it went, from <code class="docutils literal notranslate"><span class="pre">commands</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p></li>
-<li><p>Drive timeouts named <code class="docutils literal notranslate"><span class="pre">cmd_vel_timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_timeout</span></code> or <code class="docutils literal notranslate"><span class="pre">velocity_timeout</span></code>, and those of <code class="docutils literal notranslate"><span class="pre">twist_mux</span></code>.</p></li>
-<li><p>Whatever your drivers report on <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code>.</p></li>
+<li><p>Loops of the standard ROS 2 controllers, such as <code class="docutils literal notranslate"><span class="pre">pid_controller</span></code> and <code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code></p></li>
+<li><p>Where the robot was told to go, and where it went</p></li>
+<li><p>The time limits of drive commands, such as <code class="docutils literal notranslate"><span class="pre">cmd_vel_timeout</span></code>, and those of <code class="docutils literal notranslate"><span class="pre">twist_mux</span></code></p></li>
+<li><p>Whatever your drivers report on <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code></p></li>
 </ul>
-<p>Add anything else to <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>, such as a loop that runs on a motor controller:</p>
+<p>If yours is there, you are done. If not, add it as below.</p>
+</section>
+<section id="add-a-control-loop">
+<h2>Add a control loop<a class="headerlink" href="#add-a-control-loop" title="Link to this heading"></a></h2>
+<p>Tell Crucible where to read the target and the actual value. Both must be on a topic. In <code class="docutils literal notranslate"><span class="pre">.crucible/config.yaml</span></code>:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">loops</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">left wheel</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">wheel_commands</span><span class="p p-Indicator">,</span><span class="nt"> field</span><span class="p">:</span><span class="w"> </span><span class="s">"velocity[left_wheel]"</span><span class="w"> </span><span class="p p-Indicator">}</span>
 <span class="w">    </span><span class="nt">actual</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">joint_states</span><span class="p p-Indicator">,</span><span class="nt"> field</span><span class="p">:</span><span class="w"> </span><span class="s">"velocity[left_wheel]"</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">motor_status</span><span class="p p-Indicator">,</span><span class="nt"> field</span><span class="p">:</span><span class="w"> </span><span class="nv">left.pwm</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># optional</span>
-<span class="w">    </span><span class="nt">node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">motor_driver</span><span class="w"> </span><span class="c1"># optional; its parameters such as p, i, d or kp are shown as gains</span>
-<span class="nt">watchdogs</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">radio</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">radio/heartbeat</span><span class="p p-Indicator">,</span><span class="nt"> timeout</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># seconds</span>
+<span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">motor_status</span><span class="p p-Indicator">,</span><span class="nt"> field</span><span class="p">:</span><span class="w"> </span><span class="nv">left.pwm</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># optional: how hard the motor is driven</span>
+<span class="w">    </span><span class="nt">node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">motor_driver</span><span class="w"> </span><span class="c1"># optional: the node that holds the gains, such as p, i, d or kp</span>
 </pre></div>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">field</span></code> is written as in Log Analysis. If it is wrong, Crucible lists the ones that the topic has.</p>
-<p>Crucible only watches. The watchdog that stops a real robot must run on the robot, so that it still works when the laptop or the connection fails. To test it, end a <code class="docutils literal notranslate"><span class="pre">drive</span></code> step with <code class="docutils literal notranslate"><span class="pre">then:</span> <span class="pre">cut_commands</span></code> and expect <code class="docutils literal notranslate"><span class="pre">stopped_within</span></code>. New projects get this test as <code class="docutils literal notranslate"><span class="pre">lost_commands</span></code>.</p>
-<p>To understand the plots, see <a class="reference internal" href="../screens/control-loops.html"><span class="std std-doc">reading control loops</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">field</span></code> is the value inside the message. If you are not sure of its name, guess: Crucible then lists the ones that the topic has.</p>
+</section>
+<section id="add-a-watchdog">
+<h2>Add a watchdog<a class="headerlink" href="#add-a-watchdog" title="Link to this heading"></a></h2>
+<p>Name the topic, and how many seconds it may be quiet:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">watchdogs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">radio</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">radio/heartbeat</span><span class="p p-Indicator">,</span><span class="nt"> timeout</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>You can add as many loops and watchdogs as you like.</p>
+</section>
+<section id="crucible-s-watchdogs-only-watch">
+<h2>Crucible’s watchdogs only watch<a class="headerlink" href="#crucible-s-watchdogs-only-watch" title="Link to this heading"></a></h2>
+<p>They do not stop a robot. <strong>The watchdog that stops your real robot must run on the robot</strong>, so that it still works when the laptop or the connection fails.</p>
+<p>You can test that one in simulation. End a <code class="docutils literal notranslate"><span class="pre">drive</span></code> step with <code class="docutils literal notranslate"><span class="pre">then:</span> <span class="pre">cut_commands</span></code>, and expect <code class="docutils literal notranslate"><span class="pre">stopped_within</span></code>. New projects already have this test, called <code class="docutils literal notranslate"><span class="pre">lost_commands</span></code>.</p>
+<p><strong>Next:</strong> learn to <a class="reference internal" href="../screens/control-loops.html"><span class="std std-doc">read the plots</span></a>, or <a class="reference internal" href="tune-gains.html"><span class="std std-doc">find better gains</span></a>.</p>
+</section>
 </section>
 
 

@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent tools &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Words used here" href="../reference/words.html" />
+    <link rel="prev" title="Instructions for agents" href="instructions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change before you share it</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Agent tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#look">Look</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#move-the-simulated-robot">Move the simulated robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test">Test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#study-recordings">Study recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-and-tune">Compare and tune</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Agent tools</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="agent-tools">
+<h1>Agent tools<a class="headerlink" href="#agent-tools" title="Link to this heading"></a></h1>
+<p>These are the tools that Crucible offers over MCP. Settings in <strong>bold</strong> are needed. The others can be left out.</p>
+<section id="look">
+<h2>Look<a class="headerlink" href="#look" title="Link to this heading"></a></h2>
+<p>These change nothing. They work on a simulated robot and on a real one.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Settings</p></th>
+<th class="head"><p>What it returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">check_config</span></code></p></td>
+<td><p></p></td>
+<td><p>Mistakes in the <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> files, and the scenarios and joints they define</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">robot_status</span></code></p></td>
+<td><p></p></td>
+<td><p>Nodes, topic rates, joint health, IMU, speed, warnings and errors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">control_loops</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td><p>Gains, error, overshoot and settling time. With a <code class="docutils literal notranslate"><span class="pre">name</span></code>, samples of that loop too</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">watchdogs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td><p>Each watchdog and diagnostic, and which have tripped</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_machines</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td><p>The current state, allowed moves, recent changes, and moves that should not happen</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">seconds</span></code> is how long to watch.</p>
+</section>
+<section id="move-the-simulated-robot">
+<h2>Move the simulated robot<a class="headerlink" href="#move-the-simulated-robot" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Settings</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">action</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">restart</span></code>, <code class="docutils literal notranslate"><span class="pre">pause</span></code>, <code class="docutils literal notranslate"><span class="pre">resume</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code> or <code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
+<td><p>Controls the simulator. <code class="docutils literal notranslate"><span class="pre">step</span></code> takes <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, and <code class="docutils literal notranslate"><span class="pre">speed</span></code> takes <code class="docutils literal notranslate"><span class="pre">speed</span></code>, where 1 is real time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">move_robot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> (m/s), <code class="docutils literal notranslate"><span class="pre">turn</span></code> (rad/s, left is positive), <code class="docutils literal notranslate"><span class="pre">pitch</span></code>, <code class="docutils literal notranslate"><span class="pre">roll</span></code> (degrees), <code class="docutils literal notranslate"><span class="pre">height</span></code> (m), <code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td><p>Drives or tilts the robot, and measures how its loops followed</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">stop</span></code> and <code class="docutils literal notranslate"><span class="pre">restart</span></code> work only on a simulation that the agent started. To move a single joint, write a scenario.</p>
+</section>
+<section id="test">
+<h2>Test<a class="headerlink" href="#test" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Settings</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_scenario</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">name</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">runs</span></code></p></td>
+<td><p>Plays one test in a fresh simulation, and returns its score and what went wrong</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check_change</span></code></p></td>
+<td><p></p></td>
+<td><p>Builds the code, checks the ROS graph and runs the tests. It stops at the first failure.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="study-recordings">
+<h2>Study recordings<a class="headerlink" href="#study-recordings" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Settings</p></th>
+<th class="head"><p>What it returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recordings</span></code></p></td>
+<td><p></p></td>
+<td><p>Every recorded run, newest first</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_summary</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recording</span></code></p></td>
+<td><p>What went wrong and when, how each loop followed its moves, and which values can be read</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_values</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">topic</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">field</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">recording</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code></p></td>
+<td><p>One value over time</p></td>
+</tr>
+</tbody>
+</table>
+<p>Without <code class="docutils literal notranslate"><span class="pre">recording</span></code>, the newest is used.</p>
+</section>
+<section id="compare-and-tune">
+<h2>Compare and tune<a class="headerlink" href="#compare-and-tune" title="Link to this heading"></a></h2>
+<p>These take several minutes and change none of your files. A person decides whether to use what they find.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Settings</p></th>
+<th class="head"><p>What it returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compare_with_real</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recording</span></code></p></td>
+<td><p>How well the simulation matches a recording of the real robot, with likely causes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tune_simulation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recording</span></code>, <code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
+<td><p>Motor strength, friction, mass and other values that make the simulation match</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tune_gains</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">loop</span></code></strong></p></td>
+<td><p>Better gains for one control loop, with before and after</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="instructions.html" class="btn btn-neutral float-left" title="Instructions for agents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference/words.html" class="btn btn-neutral float-right" title="Words used here" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

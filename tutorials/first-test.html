@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Reading the Robot view" href="../screens/robot.html" />
+    <link rel="next" title="Use Crucible with your robot" href="../guides/set-up.html" />
     <link rel="prev" title="Your first simulation" href="first-simulation.html" /> 
 </head>
 
@@ -43,7 +43,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="first-simulation.html">Your first simulation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Your first test</a><ul>
@@ -54,8 +54,9 @@
 <li class="toctree-l2"><a class="reference internal" href="#what-you-learned">What you learned</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
@@ -65,19 +66,25 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../guides/agents.html">Work with an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change before you share it</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
@@ -108,7 +115,7 @@
              
   <section id="your-first-test">
 <h1>Your first test<a class="headerlink" href="#your-first-test" title="Link to this heading"></a></h1>
-<p>A test, called a <em>scenario</em> here, is a list of moves and what should happen after each. You will run one, make it fail, and find out why.</p>
+<p>A test, called a <em>scenario</em> here, is a list of moves and what should happen after each. For example: drive forward for two seconds, and end up about a metre further on. You will run one, make it fail on purpose, and find out why.</p>
 <section id="run-it">
 <h2>1. Run it<a class="headerlink" href="#run-it" title="Link to this heading"></a></h2>
 <p>If a simulation is running, stop it with <strong>Crucible: Stop Simulation</strong>, because a test starts its own. Then run <strong>Crucible: Run Scenario</strong> and pick <code class="docutils literal notranslate"><span class="pre">first_test</span></code>. In the demo, pick <code class="docutils literal notranslate"><span class="pre">full_motion_check</span></code>.</p>
@@ -147,7 +154,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="first-simulation.html" class="btn btn-neutral float-left" title="Your first simulation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../screens/robot.html" class="btn btn-neutral float-right" title="Reading the Robot view" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../guides/set-up.html" class="btn btn-neutral float-right" title="Use Crucible with your robot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

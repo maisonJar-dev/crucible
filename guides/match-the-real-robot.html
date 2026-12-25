@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Check a change" href="check-a-change.html" />
+    <link rel="next" title="Check a change before you share it" href="check-a-change.html" />
     <link rel="prev" title="Follow your state machines" href="state-machines.html" /> 
 </head>
 
@@ -43,12 +43,13 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
@@ -58,22 +59,34 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Match the simulation to the real robot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#record-the-real-robot">1. Record the real robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare">2. Compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fix-what-only-a-person-can">3. Fix what only a person can</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tune">4. Tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keep-the-result">5. Keep the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#in-a-terminal">In a terminal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#limits">Limits</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change</a></li>
-<li class="toctree-l1"><a class="reference internal" href="agents.html">Work with an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change before you share it</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
@@ -104,29 +117,52 @@
              
   <section id="match-the-simulation-to-the-real-robot">
 <h1>Match the simulation to the real robot<a class="headerlink" href="#match-the-simulation-to-the-real-robot" title="Link to this heading"></a></h1>
-<ol class="arabic simple">
-<li><p>Run <strong>Crucible: Start Recording</strong> while you drive the real robot your usual way. Crucible only listens.</p></li>
-<li><p>Run <strong>Crucible: Compare Real and Simulated</strong> and pick that recording. Crucible sends the same commands to a simulation, scores how well each joint, wheel, IMU axis and odometry value matches, and names likely causes.</p></li>
-<li><p>Correct what tuning cannot fix, such as a motor that turns the wrong way or a sensor in other units.</p></li>
-<li><p>Press <strong>Tune</strong>. Crucible looks for the motor strength, top speed, friction, grip, mass and delay that match best. The last 30% of each recording is kept aside to check the result.</p></li>
-<li><p>Compare the curves, then press <strong>Use these values</strong>. They go in <code class="docutils literal notranslate"><span class="pre">.crucible/tuned.yaml</span></code> and apply to every simulation. Your robot’s own files stay as they are.</p></li>
-</ol>
-<p>A good recording starts and ends at rest. Move each joint on its own, slowly and then fast, drive straight, turn on the spot, and stop hard. A value can be found only if the moves depend on it: gentle moves say nothing about a motor’s top strength. Crucible says so when a value had no effect, or when two values cannot be told apart.</p>
-<p>In a terminal:</p>
+<p>A robot model is never quite right: the real arm is heavier, the wheels slip, or the motor is slower. This guide finds those differences and corrects the simulation, so that what works there also works on the robot.</p>
+<p><strong>You need</strong> a recording of the real robot moving. Crucible only listens while you record.</p>
+<section id="record-the-real-robot">
+<h2>1. Record the real robot<a class="headerlink" href="#record-the-real-robot" title="Link to this heading"></a></h2>
+<p>Run <strong>Crucible: Start Recording</strong>, and drive the robot your usual way. For a good recording:</p>
+<ul class="simple">
+<li><p>Start and end at rest.</p></li>
+<li><p>Move each joint on its own, slowly and then fast.</p></li>
+<li><p>Drive straight, turn on the spot, and stop hard.</p></li>
+</ul>
+<p>Gentle moves say nothing about a motor’s full strength, so include some hard ones, where it is safe.</p>
+</section>
+<section id="compare">
+<h2>2. Compare<a class="headerlink" href="#compare" title="Link to this heading"></a></h2>
+<p>Run <strong>Crucible: Compare Real and Simulated</strong>, and pick the recording. Crucible sends the same commands to the simulation. It then scores how well each joint, wheel and sensor matches, and names likely causes.</p>
+<p>To understand the screen, see <a class="reference internal" href="../screens/real-and-simulated.html"><span class="std std-doc">reading Real vs Simulated</span></a>.</p>
+</section>
+<section id="fix-what-only-a-person-can">
+<h2>3. Fix what only a person can<a class="headerlink" href="#fix-what-only-a-person-can" title="Link to this heading"></a></h2>
+<p>Red differences are not about tuning. A motor may turn the wrong way, or a sensor may use other units. Correct those first.</p>
+</section>
+<section id="tune">
+<h2>4. Tune<a class="headerlink" href="#tune" title="Link to this heading"></a></h2>
+<p>Press <strong>Tune</strong>. Crucible looks for the motor strength, top speed, friction, grip, mass and delay that match best. This is slow, because it plays the recording again for each try. A 15-second recording took 10 minutes on a computer with 20 processor cores.</p>
+<p>It keeps the last 30% of the recording aside, and uses it to check the result fairly.</p>
+</section>
+<section id="keep-the-result">
+<h2>5. Keep the result<a class="headerlink" href="#keep-the-result" title="Link to this heading"></a></h2>
+<p>Compare the curves. If you like them, press <strong>Use these values</strong>. From then on every simulation uses them. They are saved in <code class="docutils literal notranslate"><span class="pre">.crucible/tuned.yaml</span></code>, and your robot’s own files stay as they are.</p>
+</section>
+<section id="in-a-terminal">
+<h2>In a terminal<a class="headerlink" href="#in-a-terminal" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>compare<span class="w"> </span>RECORDING
 ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>tune<span class="w"> </span>RECORDING...<span class="w"> </span>--check<span class="w"> </span>ANOTHER_RECORDING
 ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>keep<span class="w"> </span>RESULTS_FOLDER<span class="w">   </span><span class="c1"># or: twin forget</span>
 </pre></div>
 </div>
-<p>To understand the result, see <a class="reference internal" href="../screens/real-and-simulated.html"><span class="std std-doc">reading Real vs Simulated</span></a>. To choose what is compared and tuned, see <a class="reference internal" href="../reference/twin.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></span></a>.</p>
+<p>To choose what is compared and tuned, see <a class="reference internal" href="../reference/twin.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></span></a>.</p>
+</section>
 <section id="limits">
 <h2>Limits<a class="headerlink" href="#limits" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>This has been tested only with a second simulated robot in place of the real one.</p></li>
-<li><p>Identical simulations are not perfectly identical. Crucible names the signals where that limits the match.</p></li>
+<li><p>So far this has been tested only with a second simulated robot in place of a real one.</p></li>
+<li><p>Two runs of the same simulation differ a little. Crucible names the signals where that limits the match.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">delay</span></code> is used only while comparing and tuning. Normal simulations do not add it.</p></li>
 <li><p>How stiffly a position motor holds its target cannot be tuned.</p></li>
-<li><p>Tuning is slow, because each try plays the recording at real speed. A 15-second recording took 10 minutes on 20 processor cores. Fewer cores take longer.</p></li>
 </ul>
 </section>
 </section>
@@ -136,7 +172,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class=
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="state-machines.html" class="btn btn-neutral float-left" title="Follow your state machines" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="check-a-change.html" class="btn btn-neutral float-right" title="Check a change" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="check-a-change.html" class="btn btn-neutral float-right" title="Check a change before you share it" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
