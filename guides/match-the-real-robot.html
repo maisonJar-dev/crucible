@@ -1,0 +1,162 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match the simulation to the real robot &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Check a change" href="check-a-change.html" />
+    <link rel="prev" title="Follow your state machines" href="state-machines.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Match the simulation to the real robot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#limits">Limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agents.html">Work with an agent</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Match the simulation to the real robot</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="match-the-simulation-to-the-real-robot">
+<h1>Match the simulation to the real robot<a class="headerlink" href="#match-the-simulation-to-the-real-robot" title="Link to this heading"></a></h1>
+<ol class="arabic simple">
+<li><p>Run <strong>Crucible: Start Recording</strong> while you drive the real robot your usual way. Crucible only listens.</p></li>
+<li><p>Run <strong>Crucible: Compare Real and Simulated</strong> and pick that recording. Crucible sends the same commands to a simulation, scores how well each joint, wheel, IMU axis and odometry value matches, and names likely causes.</p></li>
+<li><p>Correct what tuning cannot fix, such as a motor that turns the wrong way or a sensor in other units.</p></li>
+<li><p>Press <strong>Tune</strong>. Crucible looks for the motor strength, top speed, friction, grip, mass and delay that match best. The last 30% of each recording is kept aside to check the result.</p></li>
+<li><p>Compare the curves, then press <strong>Use these values</strong>. They go in <code class="docutils literal notranslate"><span class="pre">.crucible/tuned.yaml</span></code> and apply to every simulation. Your robot’s own files stay as they are.</p></li>
+</ol>
+<p>A good recording starts and ends at rest. Move each joint on its own, slowly and then fast, drive straight, turn on the spot, and stop hard. A value can be found only if the moves depend on it: gentle moves say nothing about a motor’s top strength. Crucible says so when a value had no effect, or when two values cannot be told apart.</p>
+<p>In a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>compare<span class="w"> </span>RECORDING
+ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>tune<span class="w"> </span>RECORDING...<span class="w"> </span>--check<span class="w"> </span>ANOTHER_RECORDING
+ros2<span class="w"> </span>run<span class="w"> </span>crucible_twin<span class="w"> </span>twin<span class="w"> </span>keep<span class="w"> </span>RESULTS_FOLDER<span class="w">   </span><span class="c1"># or: twin forget</span>
+</pre></div>
+</div>
+<p>To understand the result, see <a class="reference internal" href="../screens/real-and-simulated.html"><span class="std std-doc">reading Real vs Simulated</span></a>. To choose what is compared and tuned, see <a class="reference internal" href="../reference/twin.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></span></a>.</p>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>This has been tested only with a second simulated robot in place of the real one.</p></li>
+<li><p>Identical simulations are not perfectly identical. Crucible names the signals where that limits the match.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delay</span></code> is used only while comparing and tuning. Normal simulations do not add it.</p></li>
+<li><p>How stiffly a position motor holds its target cannot be tuned.</p></li>
+<li><p>Tuning is slow, because each try plays the recording at real speed. A 15-second recording took 10 minutes on 20 processor cores. Fewer cores take longer.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="state-machines.html" class="btn btn-neutral float-left" title="Follow your state machines" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="check-a-change.html" class="btn btn-neutral float-right" title="Check a change" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

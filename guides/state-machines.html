@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow your state machines &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Match the simulation to the real robot" href="match-the-real-robot.html" />
+    <link rel="prev" title="Tune a control loop" href="tune-gains.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agents.html">Work with an agent</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Follow your state machines</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="follow-your-state-machines">
+<h1>Follow your state machines<a class="headerlink" href="#follow-your-state-machines" title="Link to this heading"></a></h1>
+<p>Have your code publish its state, as text or a number, and tell Crucible where to find it:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">state_machines</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">robot</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">robot/state</span>
+<span class="w">    </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data</span>
+<span class="w">    </span><span class="nt">states</span><span class="p">:</span><span class="w"> </span><span class="c1"># and where each may go next</span>
+<span class="w">      </span><span class="nt">IDLE</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">DRIVE</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">DRIVE</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">IDLE</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">FAULT</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">FAULT</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">IDLE</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">faults</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">FAULT</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="c1"># optional; shown in red and marked in recordings</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Add as many as you have, such as one each for the robot, the arm and the gripper. They are shown side by side. The same goes for <code class="docutils literal notranslate"><span class="pre">loops</span></code> and <code class="docutils literal notranslate"><span class="pre">watchdogs</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">states</span></code> can also be a plain list if any move is fine, or left out if any state is fine.</p></li>
+<li><p>If your code publishes numbers, name them: <code class="docutils literal notranslate"><span class="pre">numbers:</span> <span class="pre">{</span> <span class="pre">0:</span> <span class="pre">IDLE,</span> <span class="pre">1:</span> <span class="pre">DRIVE,</span> <span class="pre">2:</span> <span class="pre">FAULT</span> <span class="pre">}</span></code>.</p></li>
+<li><p>Publish the state whenever it changes. Use transient local durability, or repeat it regularly, so that a view opened later knows it too.</p></li>
+</ul>
+<p>ROS 2 nodes with a lifecycle, and <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> controllers and hardware, are found by themselves.</p>
+<p>A test can expect a state after any step:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">drive</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> velocity</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> turn</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> for</span><span class="p">:</span><span class="w"> </span><span class="nv">2.0</span><span class="p p-Indicator">,</span><span class="nt"> then</span><span class="p">:</span><span class="w"> </span><span class="nv">cut_commands</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">expect</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">stopped_within</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">states</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> robot</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> reach</span><span class="p">:</span><span class="w"> </span><span class="nv">FAULT</span><span class="p p-Indicator">,</span><span class="nt"> within</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># seconds after the commands stop</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">wait</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">expect</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> states</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> robot</span><span class="p">:</span><span class="w"> </span><span class="nv">FAULT</span><span class="p p-Indicator">,</span><span class="nt"> arm</span><span class="p">:</span><span class="w"> </span><span class="nv">STOWED</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="c1"># when the step ends</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">within</span></code> counts from the start of the step, or from the cut with <code class="docutils literal notranslate"><span class="pre">cut_commands</span></code>. A step that misses its state scores nothing.</p>
+<p>To understand the diagram, see <a class="reference internal" href="../screens/state-machines.html"><span class="std std-doc">reading state machines</span></a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tune-gains.html" class="btn btn-neutral float-left" title="Tune a control loop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="match-the-real-robot.html" class="btn btn-neutral float-right" title="Match the simulation to the real robot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

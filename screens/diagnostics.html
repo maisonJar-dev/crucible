@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Diagnostics &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reading the Topic Graph" href="topic-graph.html" />
+    <link rel="prev" title="Reading the Robot view" href="robot.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reading Diagnostics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#look-here-first">Look here first</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#topics">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#watchdogs">Watchdogs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coordinate-frames">Coordinate frames</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/agents.html">Work with an agent</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reading Diagnostics</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reading-diagnostics">
+<h1>Reading Diagnostics<a class="headerlink" href="#reading-diagnostics" title="Link to this heading"></a></h1>
+<p><strong>What it tells you:</strong> whether the ROS side of the robot is healthy.</p>
+<p><img alt="Watchdogs in the Diagnostics panel" src="../_images/diagnostics.png" /></p>
+<section id="look-here-first">
+<h2>Look here first<a class="headerlink" href="#look-here-first" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Red boxes at the top</strong> are problems that need fixing, such as a topic that nobody publishes.</p></li>
+<li><p><strong>Watchdogs</strong> sorts the worst to the top.</p></li>
+<li><p><strong>Logs</strong> shows warnings in amber and errors in red.</p></li>
+</ol>
+</section>
+<section id="topics">
+<h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>What it means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Green rate</p></td>
+<td><p>Fast enough for the minimum you set</p></td>
+</tr>
+<tr class="row-odd"><td><p>Amber rate</p></td>
+<td><p>Fast enough, but messages arrive unevenly</p></td>
+</tr>
+<tr class="row-even"><td><p>Red rate</p></td>
+<td><p>Too slow, silent, or the two ends cannot talk to each other</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grey</p></td>
+<td><p>No minimum rate is set, so there is nothing to judge</p></td>
+</tr>
+</tbody>
+</table>
+<p>Click a topic for its newest message, its shape, and who publishes and subscribes to it.</p>
+<ul class="simple">
+<li><p><strong>Jitter</strong> is how unevenly messages arrive. For control commands it should be far smaller than the time between two messages.</p></li>
+<li><p><strong>Age on arrival</strong> is how old a message is when it gets here, on a real robot. A few milliseconds is normal. If it keeps growing, something cannot keep up. If it is negative, two computers’ clocks disagree.</p></li>
+</ul>
+<p><strong>“0 subscribers”</strong> on a command topic means that nobody is listening. The name is probably wrong at one end.</p>
+</section>
+<section id="watchdogs">
+<h2>Watchdogs<a class="headerlink" href="#watchdogs" title="Link to this heading"></a></h2>
+<p>A watchdog is a timer that expects to hear something in time. The bar is the time it has left. <strong>Tripped</strong> means that time ran out, and <code class="docutils literal notranslate"><span class="pre">(2×)</span></code> counts how often. For a drive command, tripping after you let go of the keys is normal.</p>
+</section>
+<section id="coordinate-frames">
+<h2>Coordinate frames<a class="headerlink" href="#coordinate-frames" title="Link to this heading"></a></h2>
+<p>Each line hangs under its parent. A frame that is missing or no longer <em>live</em> makes sensors appear in the wrong place, or not at all.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="robot.html" class="btn btn-neutral float-left" title="Reading the Robot view" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="topic-graph.html" class="btn btn-neutral float-right" title="Reading the Topic Graph" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

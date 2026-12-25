@@ -1,0 +1,166 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Log Analysis &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reading Real vs Simulated" href="real-and-simulated.html" />
+    <link rel="prev" title="Reading State Machines" href="state-machines.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reading Log Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#look-here-first">Look here first</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-it">Using it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#comparing-two-runs">Comparing two runs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/agents.html">Work with an agent</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reading Log Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reading-log-analysis">
+<h1>Reading Log Analysis<a class="headerlink" href="#reading-log-analysis" title="Link to this heading"></a></h1>
+<p><strong>What it tells you:</strong> what happened in a recorded run, when, and what led to it.</p>
+<p><img alt="A recording in Log Analysis" src="../_images/log-analysis.png" /></p>
+<section id="look-here-first">
+<h2>Look here first<a class="headerlink" href="#look-here-first" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Go to the first mark on the strip.</strong> Later problems are often caused by the first one.</p></li>
+<li><p><strong>Look at the half second before it.</strong> Which value moved first?</p></li>
+<li><p><strong>Plot what the robot was told beside what it did.</strong> If the command was already wrong, look in your code. If the command was right, look at the motor, the load or a limit.</p></li>
+</ol>
+</section>
+<section id="using-it">
+<h2>Using it<a class="headerlink" href="#using-it" title="Link to this heading"></a></h2>
+<p>Run <strong>Crucible: Analyze a Recording</strong> and pick a run, or open any <code class="docutils literal notranslate"><span class="pre">.mcap</span></code> or <code class="docutils literal notranslate"><span class="pre">.db3</span></code> bag file. If ROS runs in a container, the file must be inside your project’s folder.</p>
+<ul class="simple">
+<li><p>Click a value on the left to plot it. Shift-click puts it on the last plot, whatever its scale.</p></li>
+<li><p>Drag across a plot to zoom in, double-click to zoom out, and click to move to a moment. The 3D replay moves with it.</p></li>
+<li><p>The strip on top marks problems: joints over their limits, breakages, collisions, missed steps, slow or silent topics, tripped watchdogs, faults and wrong moves of state machines, and errors in the logs.</p></li>
+<li><p>Below it, each state machine shows which state it was in. Click a state to go to where it began.</p></li>
+<li><p><strong>Compare with…</strong> draws a second run over the first. Test runs are lined up at their first step.</p></li>
+</ul>
+<p><strong>Crucible: Start Recording</strong> records a robot that is already running, simulated or real. It sends no commands.</p>
+<p>Camera images and point clouds are left out of recordings, because they would soon fill the disk.</p>
+</section>
+<section id="comparing-two-runs">
+<h2>Comparing two runs<a class="headerlink" href="#comparing-two-runs" title="Link to this heading"></a></h2>
+<p>Compare a run that passed with one that failed. The moment where the lines separate is where to look. What happens after it is usually only a result.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="state-machines.html" class="btn btn-neutral float-left" title="Reading State Machines" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="real-and-simulated.html" class="btn btn-neutral float-right" title="Reading Real vs Simulated" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

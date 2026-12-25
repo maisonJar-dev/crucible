@@ -1,0 +1,174 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your first simulation &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Your first test" href="first-test.html" />
+    <link rel="prev" title="Crucible help" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Your first simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#start-it">1. Start it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#drive-it">2. Drive it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#push-it">3. Push it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#look-at-a-joint">4. Look at a joint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slow-it-down">5. Slow it down</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-learned">What you learned</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="first-test.html">Your first test</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reading the screens</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/agents.html">Work with an agent</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Your first simulation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="your-first-simulation">
+<h1>Your first simulation<a class="headerlink" href="#your-first-simulation" title="Link to this heading"></a></h1>
+<p>You will start a simulated robot, drive it, and learn where to look. Nothing here can move a real robot.</p>
+<p><strong>Before you start:</strong> open the project of a robot that Crucible is <a class="reference internal" href="../guides/set-up.html"><span class="std std-doc">set up for</span></a>. If you have none, use the <code class="docutils literal notranslate"><span class="pre">demo</span></code> branch, which is ready to run.</p>
+<section id="start-it">
+<h2>1. Start it<a class="headerlink" href="#start-it" title="Link to this heading"></a></h2>
+<p>Click the Crucible icon on the left edge of VS Code, then <strong>Start simulation</strong>. The <strong>Robot</strong> tab opens. The robot appears within about a minute.</p>
+<p><img alt="The Robot view" src="../_images/robot.png" /></p>
+</section>
+<section id="drive-it">
+<h2>2. Drive it<a class="headerlink" href="#drive-it" title="Link to this heading"></a></h2>
+<p>Click the robot view once, then hold <strong>W</strong>, <strong>A</strong>, <strong>S</strong> or <strong>D</strong>. The robot moves only while you hold a key.</p>
+<p>Watch <strong>Velocity</strong> on the right. <em>Forward</em> is what the robot believes, and <em>Actual forward</em> is what the simulator knows to be true. If they differ while driving, the wheels are slipping.</p>
+</section>
+<section id="push-it">
+<h2>3. Push it<a class="headerlink" href="#push-it" title="Link to this heading"></a></h2>
+<p>Hold <strong>Shift</strong> and drag a part of the robot. The horizon dial at the top right tilts when the robot does.</p>
+</section>
+<section id="look-at-a-joint">
+<h2>4. Look at a joint<a class="headerlink" href="#look-at-a-joint" title="Link to this heading"></a></h2>
+<p>Click a joint in the list on the right to plot its torque and position. Green is fine, amber is near a limit, and red is over one.</p>
+</section>
+<section id="slow-it-down">
+<h2>5. Slow it down<a class="headerlink" href="#slow-it-down" title="Link to this heading"></a></h2>
+<p>Use the bar under the robot. Pick <code class="docutils literal notranslate"><span class="pre">0.25×</span></code> and push again, or press <strong>Pause</strong> and then <strong>Step</strong> to see 0.05 seconds at a time.</p>
+</section>
+<section id="what-you-learned">
+<h2>What you learned<a class="headerlink" href="#what-you-learned" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The left side shows what your ROS code is doing. The right side shows what the robot is doing.</p></li>
+<li><p>Colours mean the same on every screen: green is fine, amber needs a look, red is a problem, and grey means there is nothing to judge.</p></li>
+</ul>
+<p><strong>Next:</strong> <a class="reference internal" href="first-test.html"><span class="std std-doc">your first test</span></a>, or more about the <a class="reference internal" href="../screens/robot.html"><span class="std std-doc">Robot view</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Crucible help" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="first-test.html" class="btn btn-neutral float-right" title="Your first test" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
