@@ -34,7 +34,7 @@ The real robot stayed on its stand the whole time.
 
 ## Is it for my robot?
 
-It is made for any robot that runs ROS 2 and has a robot model (a URDF file): with wheels, an arm, or both. If you have only CAD files, Crucible [helps you make a model](guides/set-up.md#start-from-cad-files).
+It is made for any robot that runs ROS 2 Jazzy or Humble and has a robot model (a URDF file): with wheels, an arm, or both. If you have only CAD files, Crucible [helps you make a model](guides/set-up.md#start-from-cad-files).
 
 Crucible does not drive your robot for you. It adds no navigation and no autonomy. From VS Code you can move only the simulated robot. A real one is only watched.
 
@@ -167,6 +167,13 @@ This takes you from your own ROS 2 project to seeing your robot move in simulati
 
 **You need** a ROS 2 workspace with a robot model (a URDF or xacro file). If you have only CAD files, [make a model from them](#start-from-cad-files) after step 2.
 
+Crucible has been tested on these versions of ROS 2:
+
+| ROS 2 | Simulators |
+| --- | --- |
+| Jazzy | Gazebo Harmonic, MuJoCo |
+| Humble | Gazebo Fortress, MuJoCo |
+
 ## 1. Add the ROS packages
 
 Crucible has two parts. The first runs beside your robot's code. Put Crucible's `ros2/` folder in your workspace's `src` folder, then:
@@ -192,7 +199,7 @@ Open your project in VS Code. Then open the settings, search for `crucible`, and
 
 | Setting | Value |
 | --- | --- |
-| `crucible.setupFiles` | The files you source, such as `/opt/ros/jazzy/setup.bash` and `install/setup.bash`. Use full paths. |
+| `crucible.setupFiles` | The files you source, such as `/opt/ros/jazzy/setup.bash` (or `humble`) and `install/setup.bash`. Use full paths. |
 | `crucible.container` | The running container's name, if ROS runs in Docker |
 | `crucible.projectPath` | Your project's folder inside that container |
 
@@ -1085,7 +1092,7 @@ New to this? Start with [your first test](../tutorials/first-test.md).
 | --- | --- | --- |
 | `drive` | `velocity`, `turn`, `for`, `then: cut_commands` | `distance`, `heading_change`, `stopped_within`, `tipped_over` |
 | `body` | `pitch`, `roll` (degrees), `height` (metres above normal), `for` | `pitch`, `roll`, `height`, `tipped_over` |
-| `move_joint` | `joint`, `to`, `for` | Uses the joint's precision values; also `position`, `error` |
+| `move_joint` | `joint`, `to`, `for` | Uses the joint's precision values. If `for` is shorter than its `settle_time`, the joint must arrive before the step ends. Also `position`, `error` |
 | `push` | `link`, `force` (newtons), `for` | `tipped_over`, `distance` |
 | `wait` | seconds | `pitch`, `roll`, `stopped_within`, `tipped_over` |
 

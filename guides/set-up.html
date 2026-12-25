@@ -118,6 +118,22 @@
 <h1>Use Crucible with your robot<a class="headerlink" href="#use-crucible-with-your-robot" title="Link to this heading"></a></h1>
 <p>This takes you from your own ROS 2 project to seeing your robot move in simulation.</p>
 <p><strong>You need</strong> a ROS 2 workspace with a robot model (a URDF or xacro file). If you have only CAD files, <a class="reference internal" href="#start-from-cad-files">make a model from them</a> after step 2.</p>
+<p>Crucible has been tested on these versions of ROS 2:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ROS 2</p></th>
+<th class="head"><p>Simulators</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jazzy</p></td>
+<td><p>Gazebo Harmonic, MuJoCo</p></td>
+</tr>
+<tr class="row-odd"><td><p>Humble</p></td>
+<td><p>Gazebo Fortress, MuJoCo</p></td>
+</tr>
+</tbody>
+</table>
 <section id="add-the-ros-packages">
 <h2>1. Add the ROS packages<a class="headerlink" href="#add-the-ros-packages" title="Link to this heading"></a></h2>
 <p>Crucible has two parts. The first runs beside your robot’s code. Put Crucible’s <code class="docutils literal notranslate"><span class="pre">ros2/</span></code> folder in your workspace’s <code class="docutils literal notranslate"><span class="pre">src</span></code> folder, then:</p>
@@ -146,7 +162,7 @@ code<span class="w"> </span>--install-extension<span class="w"> </span>crucible-
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crucible.setupFiles</span></code></p></td>
-<td><p>The files you source, such as <code class="docutils literal notranslate"><span class="pre">/opt/ros/jazzy/setup.bash</span></code> and <code class="docutils literal notranslate"><span class="pre">install/setup.bash</span></code>. Use full paths.</p></td>
+<td><p>The files you source, such as <code class="docutils literal notranslate"><span class="pre">/opt/ros/jazzy/setup.bash</span></code> (or <code class="docutils literal notranslate"><span class="pre">humble</span></code>) and <code class="docutils literal notranslate"><span class="pre">install/setup.bash</span></code>. Use full paths.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crucible.container</span></code></p></td>
 <td><p>The running container’s name, if ROS runs in Docker</p></td>
