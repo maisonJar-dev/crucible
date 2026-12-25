@@ -56,11 +56,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
@@ -77,6 +81,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#rules">Rules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#only-one-simulation-at-a-time">Only one simulation at a time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#find-out-why-something-failed">Find out why something failed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-that-the-code-copes-with-faults">Check that the code copes with faults</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#improve-a-control-loop">Improve a control loop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#write-a-scenario">Write a scenario</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#files">Files</a></li>
@@ -159,6 +164,17 @@
 </ul>
 </li>
 <li><p>Change one thing, then run the same scenario again.</p></li>
+</ol>
+<p>If the robot did not come up at all, call <code class="docutils literal notranslate"><span class="pre">startup</span></code> first. It names the part that is missing and what it waits for. If it came up slower than before, give <code class="docutils literal notranslate"><span class="pre">compare_with</span></code> an older recording.</p>
+<p>If a test used to pass, call <code class="docutils literal notranslate"><span class="pre">test_history</span></code> with its name. It shows when the score dropped, and which recordings to compare.</p>
+</section>
+<section id="check-that-the-code-copes-with-faults">
+<h2>Check that the code copes with faults<a class="headerlink" href="#check-that-the-code-copes-with-faults" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code> with <code class="docutils literal notranslate"><span class="pre">action:</span> <span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">faults:</span> <span class="pre">true</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set_faults</span></code>, such as <code class="docutils literal notranslate"><span class="pre">{&quot;/scan&quot;:</span> <span class="pre">{&quot;lose&quot;:</span> <span class="pre">1}}</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">move_robot</span></code>, then <code class="docutils literal notranslate"><span class="pre">state_machines</span></code> or <code class="docutils literal notranslate"><span class="pre">robot_status</span></code>, to see whether the code noticed.</p></li>
+<li><p>Write a scenario with <code class="docutils literal notranslate"><span class="pre">faults</span></code> in a step, so that it stays checked. See <a class="reference internal" href="../guides/practise-faults.html"><span class="std std-doc">practise faults</span></a>.</p></li>
 </ol>
 </section>
 <section id="improve-a-control-loop">

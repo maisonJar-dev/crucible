@@ -56,11 +56,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
@@ -147,6 +151,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
 <td><p>The current state, allowed moves, recent changes, and moves that should not happen</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">startup</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recording</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_with</span></code>, <code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
+<td><p>When each node, topic and controller was ready, what is missing, and why. A recording also has the exact times. With <code class="docutils literal notranslate"><span class="pre">compare_with</span></code>, another recording, how much later each part is</p></td>
+</tr>
 </tbody>
 </table>
 <p><code class="docutils literal notranslate"><span class="pre">seconds</span></code> is how long to watch.</p>
@@ -163,11 +171,15 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code></p></td>
 <td><p><strong><code class="docutils literal notranslate"><span class="pre">action</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">restart</span></code>, <code class="docutils literal notranslate"><span class="pre">pause</span></code>, <code class="docutils literal notranslate"><span class="pre">resume</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code> or <code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
-<td><p>Controls the simulator. <code class="docutils literal notranslate"><span class="pre">step</span></code> takes <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, and <code class="docutils literal notranslate"><span class="pre">speed</span></code> takes <code class="docutils literal notranslate"><span class="pre">speed</span></code>, where 1 is real time.</p></td>
+<td><p>Controls the simulator. <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">restart</span></code> take <code class="docutils literal notranslate"><span class="pre">faults:</span> <span class="pre">true</span></code>, so that topics can be made to fail. <code class="docutils literal notranslate"><span class="pre">step</span></code> takes <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, and <code class="docutils literal notranslate"><span class="pre">speed</span></code> takes <code class="docutils literal notranslate"><span class="pre">speed</span></code>, where 1 is real time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">move_robot</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> (m/s), <code class="docutils literal notranslate"><span class="pre">turn</span></code> (rad/s, left is positive), <code class="docutils literal notranslate"><span class="pre">pitch</span></code>, <code class="docutils literal notranslate"><span class="pre">roll</span></code> (degrees), <code class="docutils literal notranslate"><span class="pre">height</span></code> (m), <code class="docutils literal notranslate"><span class="pre">seconds</span></code></p></td>
 <td><p>Drives or tilts the robot, and measures how its loops followed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_faults</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">faults</span></code>: topics, each with <code class="docutils literal notranslate"><span class="pre">lose</span></code>, <code class="docutils literal notranslate"><span class="pre">delay</span></code> or <code class="docutils literal notranslate"><span class="pre">freeze</span></code></p></td>
+<td><p>Makes sensors or commands fail until the next call. Topics that are left out work again</p></td>
 </tr>
 </tbody>
 </table>
@@ -187,7 +199,11 @@
 <td><p><strong><code class="docutils literal notranslate"><span class="pre">name</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">runs</span></code></p></td>
 <td><p>Plays one test in a fresh simulation, and returns its score and what went wrong</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check_change</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_history</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Whether each test is failing, slipping or steady, with its latest scores and what cost points</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">check_change</span></code></p></td>
 <td><p></p></td>
 <td><p>Builds the code, checks the ROS graph and runs the tests. It stops at the first failure.</p></td>
 </tr>

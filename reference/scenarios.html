@@ -56,11 +56,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
@@ -149,7 +153,11 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">force</span></code> (newtons), <code class="docutils literal notranslate"><span class="pre">for</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tipped_over</span></code>, <code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wait</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">by_hand</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">for</span></code>, <code class="docutils literal notranslate"><span class="pre">moves</span></code>: what a person did, as <a class="reference internal" href="../guides/record-a-test.html"><span class="std std-doc">recorded while driving</span></a></p></td>
+<td><p>Everything that <code class="docutils literal notranslate"><span class="pre">drive</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code> and <code class="docutils literal notranslate"><span class="pre">move_joint</span></code> can, except a joint’s precision</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wait</span></code></p></td>
 <td><p>seconds</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pitch</span></code>, <code class="docutils literal notranslate"><span class="pre">roll</span></code>, <code class="docutils literal notranslate"><span class="pre">stopped_within</span></code>, <code class="docutils literal notranslate"><span class="pre">tipped_over</span></code></p></td>
 </tr>
@@ -157,6 +165,7 @@
 </table>
 <p>Add <code class="docutils literal notranslate"><span class="pre">only_by_name:</span> <span class="pre">true</span></code> to a scenario that should run only when someone asks for it.</p>
 <p>Every step can also expect <code class="docutils literal notranslate"><span class="pre">states</span></code>, as in <a class="reference internal" href="../guides/state-machines.html"><span class="std std-doc">Follow your state machines</span></a>.</p>
+<p>Every step can also have <code class="docutils literal notranslate"><span class="pre">faults</span></code>, which make sensors or commands fail while it runs. See <a class="reference internal" href="../guides/practise-faults.html"><span class="std std-doc">Practise faults</span></a>.</p>
 <p>A range such as <code class="docutils literal notranslate"><span class="pre">[9,</span> <span class="pre">11]</span></code> must contain the result. A single number is a maximum.</p>
 </section>
 <section id="scoring">

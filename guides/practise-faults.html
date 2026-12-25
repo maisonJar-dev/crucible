@@ -1,0 +1,234 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practise faults &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Show cameras and LiDARs" href="sensors.html" />
+    <link rel="prev" title="Record a test by driving" href="record-a-test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Practise faults</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#try-it-by-hand">Try it by hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#put-it-in-a-test">Put it in a test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-can-fail">What can fail</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change before you share it</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Practise faults</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="practise-faults">
+<h1>Practise faults<a class="headerlink" href="#practise-faults" title="Link to this heading"></a></h1>
+<p>Cables come loose, sensors freeze and networks slow down. In simulation you can make that happen on purpose, and see what your code does before it happens on the real robot.</p>
+<section id="try-it-by-hand">
+<h2>Try it by hand<a class="headerlink" href="#try-it-by-hand" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Start a simulation.</p></li>
+<li><p>In the Robot view, find <strong>Fault practice</strong> and press <strong>Turn on</strong>. The simulation restarts, with your commands and sensors passing through Crucible.</p></li>
+<li><p>Pick what goes wrong with a topic.</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Choice</p></th>
+<th class="head"><p>What it is like</p></th>
+<th class="head"><p>What good code does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Lost</strong></p></td>
+<td><p>A cable that came loose</p></td>
+<td><p>Notices that messages stopped, and stops the robot</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Losing 30%</strong></p></td>
+<td><p>A poor radio link</p></td>
+<td><p>Carries on, perhaps more slowly</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>0.3 s late</strong></p></td>
+<td><p>A busy network or computer</p></td>
+<td><p>Stays stable, and does not swing about</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Frozen</strong></p></td>
+<td><p>A sensor that repeats its last value</p></td>
+<td><p>Notices that a moving robot has a reading that never changes. This is the hardest one to catch</p></td>
+</tr>
+</tbody>
+</table>
+<p>Now drive the robot, and watch the <a class="reference internal" href="../screens/state-machines.html"><span class="std std-doc">state machines</span></a> and watchdogs. <strong>Turn off</strong> puts everything back.</p>
+<p>While a topic fails, Crucible lists it as a fault, so you never mistake practice for a real problem.</p>
+</section>
+<section id="put-it-in-a-test">
+<h2>Put it in a test<a class="headerlink" href="#put-it-in-a-test" title="Link to this heading"></a></h2>
+<p>Add <code class="docutils literal notranslate"><span class="pre">faults</span></code> to any step:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stops_without_lidar</span>
+<span class="nt">world</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flat</span>
+<span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">drive</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> velocity</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="nt"> turn</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> for</span><span class="p">:</span><span class="w"> </span><span class="nv">4.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">faults</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">scan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> lose</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> after</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">expect</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> distance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.9</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">pass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> runs</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>It says: one second into the drive, unplug the LiDAR. The robot should have stopped by itself within 0.9 metres.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> loses every message. <code class="docutils literal notranslate"><span class="pre">0.3</span></code> loses three in ten, and the same ones each time</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delay</span></code></p></td>
+<td><p>Seconds that each message arrives late</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">freeze</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> repeats the last message with a fresh time</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">after</span></code></p></td>
+<td><p>Seconds into the step before it begins. When left out, at once</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">for</span></code></p></td>
+<td><p>Seconds that it lasts. When left out, until the step ends</p></td>
+</tr>
+</tbody>
+</table>
+<p>You can make several topics fail in one step. When the step ends, they work again.</p>
+</section>
+<section id="what-can-fail">
+<h2>What can fail<a class="headerlink" href="#what-can-fail" title="Link to this heading"></a></h2>
+<p>Any topic between the simulator and your code: the commands for driving, and the sensors in your <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. A test can name other topics that the simulator publishes.</p>
+<p>Faults happen between your code and the simulated robot. If a drive command is lost, your code has sent it, but the motors never hear it. If a sensor is lost, the robot still measures, but your code hears nothing.</p>
+<p>A topic that passes only between two of your own programs cannot fail this way. If a test names one, it stops and says so.</p>
+<p>This works only in simulation. Crucible never disturbs a real robot.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="record-a-test.html" class="btn btn-neutral float-left" title="Record a test by driving" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sensors.html" class="btn btn-neutral float-right" title="Show cameras and LiDARs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

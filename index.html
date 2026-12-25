@@ -55,11 +55,15 @@
 <li class="toctree-l1"><a class="reference internal" href="screens/topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="screens/control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens/test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guides/tune-gains.html">Tune a control loop</a></li>
@@ -129,6 +133,12 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="tutorials/first-test.html"><span class="std std-doc">Know that a change broke nothing</span></a></p></td>
 <td><p>Plays motion tests that you write, and scores each one</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="screens/test-history.html"><span class="std std-doc">Notice when the robot slowly gets worse</span></a></p></td>
+<td><p>Shows the score of each test over time</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="guides/practise-faults.html"><span class="std std-doc">See how your code copes when a sensor fails</span></a></p></td>
+<td><p>Unplugs a sensor or delays messages, in simulation</p></td>
+</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="screens/log-analysis.html"><span class="std std-doc">Find out why a run failed</span></a></p></td>
 <td><p>Records every test, so you can go back to the exact moment</p></td>
 </tr>
@@ -138,16 +148,19 @@
 <tr class="row-even"><td><p><a class="reference internal" href="guides/tune-gains.html"><span class="std std-doc">Fix an arm that shakes, overshoots or arrives late</span></a></p></td>
 <td><p>Shows where it was told to go beside where it went, and finds better gains</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="guides/sensors.html"><span class="std std-doc">See what the robot sees</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="screens/startup.html"><span class="std std-doc">Find out why the robot does not start</span></a></p></td>
+<td><p>Shows every part as it comes up, how long it took, and what is missing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="guides/sensors.html"><span class="std std-doc">See what the robot sees</span></a></p></td>
 <td><p>Shows its cameras and LiDARs around the 3D robot</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="guides/state-machines.html"><span class="std std-doc">Follow what your code is thinking</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="guides/state-machines.html"><span class="std std-doc">Follow what your code is thinking</span></a></p></td>
 <td><p>Draws your state machines, with the current state lit up</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="guides/match-the-real-robot.html"><span class="std std-doc">Trust your simulation</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="guides/match-the-real-robot.html"><span class="std std-doc">Trust your simulation</span></a></p></td>
 <td><p>Compares it with a recording of the real robot, then tunes it to match</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="agents/connect.html"><span class="std std-doc">Let an AI agent test its own work</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="agents/connect.html"><span class="std std-doc">Let an AI agent test its own work</span></a></p></td>
 <td><p>Gives the agent the same tools that you have, in simulation only</p></td>
 </tr>
 </tbody>
@@ -188,6 +201,8 @@
 <li><p><a class="reference internal" href="screens/topic-graph.html"><span class="std std-doc">Topic Graph</span></a>: which part of your code talks to which</p></li>
 <li><p><a class="reference internal" href="screens/control-loops.html"><span class="std std-doc">Control Loops</span></a>: how well each motor does what it is told</p></li>
 <li><p><a class="reference internal" href="screens/state-machines.html"><span class="std std-doc">State Machines</span></a>: what your code thinks it is doing</p></li>
+<li><p><a class="reference internal" href="screens/startup.html"><span class="std std-doc">Startup</span></a>: how your robot comes up, and what holds it up</p></li>
+<li><p><a class="reference internal" href="screens/test-history.html"><span class="std std-doc">Test History</span></a>: whether your tests are getting better or worse</p></li>
 <li><p><a class="reference internal" href="screens/log-analysis.html"><span class="std std-doc">Log Analysis</span></a>: what happened in a recorded run, and when</p></li>
 <li><p><a class="reference internal" href="screens/real-and-simulated.html"><span class="std std-doc">Real vs Simulated</span></a>: whether you can trust your simulation</p></li>
 </ul>
@@ -195,6 +210,8 @@
 <section id="how-to">
 <h2>How to<a class="headerlink" href="#how-to" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="guides/record-a-test.html"><span class="std std-doc">Record a test by driving</span></a></p></li>
+<li><p><a class="reference internal" href="guides/practise-faults.html"><span class="std std-doc">Practise faults</span></a></p></li>
 <li><p><a class="reference internal" href="guides/sensors.html"><span class="std std-doc">Show cameras and LiDARs</span></a></p></li>
 <li><p><a class="reference internal" href="guides/loops-and-watchdogs.html"><span class="std std-doc">Add control loops and watchdogs</span></a></p></li>
 <li><p><a class="reference internal" href="guides/tune-gains.html"><span class="std std-doc">Tune a control loop</span></a></p></li>

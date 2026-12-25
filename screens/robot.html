@@ -56,6 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#colours-of-a-joint">Colours of a joint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#numbers-of-a-joint">Numbers of a joint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#during-a-test">During a test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fault-practice">Fault practice</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cameras-and-lidars">Cameras and LiDARs</a></li>
 </ul>
 </li>
@@ -63,11 +64,15 @@
 <li class="toctree-l1"><a class="reference internal" href="topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
@@ -157,7 +162,7 @@
 </section>
 <section id="numbers-of-a-joint">
 <h2>Numbers of a joint<a class="headerlink" href="#numbers-of-a-joint" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">3.20</span> <span class="pre">/</span> <span class="pre">8.00</span> <span class="pre">Nm</span></code> is the torque now and the most it should be. The line under it is the position and the speed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">3.20</span> <span class="pre">/</span> <span class="pre">8</span> <span class="pre">Nm</span></code> is the torque now and the most it should be. The line under it is the position and the speed.</p>
 </section>
 <section id="during-a-test">
 <h2>During a test<a class="headerlink" href="#during-a-test" title="Link to this heading"></a></h2>
@@ -166,9 +171,13 @@
 <li><p>A see-through blue copy of a joint shows where it was told to go. A gap that stays open means the joint did not get there.</p></li>
 </ul>
 </section>
+<section id="fault-practice">
+<h2>Fault practice<a class="headerlink" href="#fault-practice" title="Link to this heading"></a></h2>
+<p>Make a sensor or the drive commands of the simulated robot fail, and see how your code copes. See <a class="reference internal" href="../guides/practise-faults.html"><span class="std std-doc">Practise faults</span></a>.</p>
+</section>
 <section id="cameras-and-lidars">
 <h2>Cameras and LiDARs<a class="headerlink" href="#cameras-and-lidars" title="Link to this heading"></a></h2>
-<p>Pick a camera and tick LiDARs in the top right corner. A flat 2D scan is red. 3D points are coloured by height, from blue at the bottom to orange at the top. See <a class="reference internal" href="../guides/sensors.html"><span class="std std-doc">how to add yours</span></a>.</p>
+<p>Pick a camera and switch LiDARs on or off in the top right corner. A flat 2D scan is red. 3D points are coloured by height, from blue at the bottom to orange at the top. See <a class="reference internal" href="../guides/sensors.html"><span class="std std-doc">how to add yours</span></a>.</p>
 </section>
 </section>
 

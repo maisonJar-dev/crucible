@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Record a test by driving &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Practise faults" href="practise-faults.html" />
+    <link rel="prev" title="Reading Real vs Simulated" href="../screens/real-and-simulated.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="set-up.html">Use Crucible with your robot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../screens/robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Record a test by driving</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#record-it">Record it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-it-keeps">What it keeps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#make-it-yours">Make it yours</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="practise-faults.html">Practise faults</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="check-a-change.html">Check a change before you share it</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Record a test by driving</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="record-a-test-by-driving">
+<h1>Record a test by driving<a class="headerlink" href="#record-a-test-by-driving" title="Link to this heading"></a></h1>
+<p>You can make a test without writing one. Drive the simulated robot, and Crucible keeps what you did as a test that anyone can run again.</p>
+<p>This is handy when you have just found a problem by hand, such as a turn that makes the robot tip. Record it once, and you will know if it ever comes back.</p>
+<section id="record-it">
+<h2>Record it<a class="headerlink" href="#record-it" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>In the Robot view, press <strong>Record as a test…</strong> under the driving controls, or run <strong>Crucible: Record a Test by Driving</strong>. The simulation starts afresh, because every test begins with the robot in its starting place.</p></li>
+<li><p>Drive. Use the keys, the sliders or a controller. You can also tilt the robot, move its joints and push it. Recording begins with your first move, so take your time.</p></li>
+<li><p><strong>Pause for a second between moves.</strong> Each pause begins a new step, and steps make it easier to see later what went wrong.</p></li>
+<li><p>Press <strong>Save…</strong> and give it a name.</p></li>
+</ol>
+<p>The new file opens. Press <strong>Run It</strong> to check that it passes.</p>
+<p>If your project has worlds of its own, Crucible first asks which one to drive in.</p>
+</section>
+<section id="what-it-keeps">
+<h2>What it keeps<a class="headerlink" href="#what-it-keeps" title="Link to this heading"></a></h2>
+<p>Each step holds what you did, and where the robot ended up:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">by_hand</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">for</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.5</span>
+<span class="w">      </span><span class="nt">moves</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> at</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="nt"> drive</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> at</span><span class="p">:</span><span class="w"> </span><span class="nv">1.5</span><span class="p p-Indicator">,</span><span class="nt"> drive</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">expect</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> distance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.9</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">drive</span></code> is the forward speed in m/s and the turn in rad/s. <code class="docutils literal notranslate"><span class="pre">at</span></code> counts seconds from the start of the step.</p>
+</section>
+<section id="make-it-yours">
+<h2>Make it yours<a class="headerlink" href="#make-it-yours" title="Link to this heading"></a></h2>
+<p><strong>Read what it expects.</strong> Crucible writes down what the robot did, not what it should do. If it tipped over while you drove, fix that and correct the file. Otherwise the test asks for the wrong thing.</p>
+<p>Then:</p>
+<ul class="simple">
+<li><p>Narrow a range if the robot must be exact, or widen it if small differences do not matter.</p></li>
+<li><p>Delete an expectation that is not the point of your test.</p></li>
+<li><p>Write a comment above a step, beginning with <code class="docutils literal notranslate"><span class="pre">#</span></code>, to say what it is for.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../reference/scenarios.html"><span class="std std-doc">scenario steps and scoring</span></a> for everything a test can check.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../screens/real-and-simulated.html" class="btn btn-neutral float-left" title="Reading Real vs Simulated" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="practise-faults.html" class="btn btn-neutral float-right" title="Practise faults" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

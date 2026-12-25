@@ -56,11 +56,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../screens/topic-graph.html">Reading the Topic Graph</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/control-loops.html">Reading Control Loops</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/startup.html">Reading Startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../screens/test-history.html">Reading Test History</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/log-analysis.html">Reading Log Analysis</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../screens/real-and-simulated.html">Reading Real vs Simulated</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How to</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
@@ -133,7 +137,10 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Why</span> <span class="pre">did</span> <span class="pre">the</span> <span class="pre">last</span> <span class="pre">run</span> <span class="pre">fail?</span></code></p></td>
 <td><p>The first problem in the recording, and the values just before it</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">arm</span> <span class="pre">shakes</span> <span class="pre">when</span> <span class="pre">it</span> <span class="pre">stops.</span> <span class="pre">Find</span> <span class="pre">out</span> <span class="pre">why.</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Which</span> <span class="pre">tests</span> <span class="pre">got</span> <span class="pre">worse</span> <span class="pre">this</span> <span class="pre">week,</span> <span class="pre">and</span> <span class="pre">since</span> <span class="pre">which</span> <span class="pre">run?</span></code></p></td>
+<td><p>The tests that fail or slip, and what costs points now</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">arm</span> <span class="pre">shakes</span> <span class="pre">when</span> <span class="pre">it</span> <span class="pre">stops.</span> <span class="pre">Find</span> <span class="pre">out</span> <span class="pre">why.</span></code></p></td>
 <td><p>How the arm followed its target, and which gain is the likely cause</p></td>
 </tr>
 </tbody>
@@ -154,7 +161,10 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Write</span> <span class="pre">a</span> <span class="pre">test</span> <span class="pre">that</span> <span class="pre">lifts</span> <span class="pre">the</span> <span class="pre">arm</span> <span class="pre">to</span> <span class="pre">90</span> <span class="pre">degrees</span> <span class="pre">and</span> <span class="pre">holds</span> <span class="pre">it</span> <span class="pre">for</span> <span class="pre">3</span> <span class="pre">seconds.</span></code></p></td>
 <td><p>A new file in <code class="docutils literal notranslate"><span class="pre">.crucible/scenarios</span></code>, and its first score</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Check</span> <span class="pre">my</span> <span class="pre">change</span> <span class="pre">and</span> <span class="pre">fix</span> <span class="pre">whatever</span> <span class="pre">fails.</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Write</span> <span class="pre">a</span> <span class="pre">test</span> <span class="pre">that</span> <span class="pre">unplugs</span> <span class="pre">the</span> <span class="pre">LiDAR</span> <span class="pre">while</span> <span class="pre">driving.</span> <span class="pre">Does</span> <span class="pre">the</span> <span class="pre">robot</span> <span class="pre">stop?</span></code></p></td>
+<td><p>A test with a fault in it, and an answer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Check</span> <span class="pre">my</span> <span class="pre">change</span> <span class="pre">and</span> <span class="pre">fix</span> <span class="pre">whatever</span> <span class="pre">fails.</span></code></p></td>
 <td><p>Your code built and tested, with fixes until it passes</p></td>
 </tr>
 </tbody>

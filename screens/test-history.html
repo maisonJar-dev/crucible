@@ -1,0 +1,206 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Test History &mdash; Crucible  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/site.css?v=fea1413d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reading Log Analysis" href="log-analysis.html" />
+    <link rel="prev" title="Reading Startup" href="startup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Crucible
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-simulation.html">Your first simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/first-test.html">Your first test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/set-up.html">Use Crucible with your robot</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand each screen</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="robot.html">Reading the Robot view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagnostics.html">Reading Diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topic-graph.html">Reading the Topic Graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control-loops.html">Reading Control Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state-machines.html">Reading State Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="startup.html">Reading Startup</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reading Test History</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-verdict-means">What the verdict means</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-to-take-away">What to take away</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-what-happened-in-a-run">See what happened in a run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-scores-come-from">Where the scores come from</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="log-analysis.html">Reading Log Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real-and-simulated.html">Reading Real vs Simulated</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How to</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/record-a-test.html">Record a test by driving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/practise-faults.html">Practise faults</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/sensors.html">Show cameras and LiDARs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/loops-and-watchdogs.html">Add control loops and watchdogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tune-gains.html">Tune a control loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/state-machines.html">Follow your state machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/match-the-real-robot.html">Match the simulation to the real robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/check-a-change.html">Check a change before you share it</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For agents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../agents/connect.html">Connect your agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/what-to-ask.html">What to ask an agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/instructions.html">Instructions for agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/tools.html">Agent tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Look things up</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/words.html">Words used here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/crucible-folder.html">The <code class="docutils literal notranslate"><span class="pre">.crucible</span></code> folder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/scenarios.html">Scenario steps and scoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/twin.html"><code class="docutils literal notranslate"><span class="pre">twin.yaml</span></code></a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Crucible</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reading Test History</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reading-test-history">
+<h1>Reading Test History<a class="headerlink" href="#reading-test-history" title="Link to this heading"></a></h1>
+<p><strong>What it tells you:</strong> whether your tests are getting better or worse over time.</p>
+<p>A test that passes can still be on its way down. If it scored 99% last month and scores 91% now, something changed, even though it never failed. This screen shows that before it becomes a failure.</p>
+<p><img alt="Three tests: one that fails, one that is slipping, and one that is steady" src="../_images/test-history.png" /></p>
+<p>Each card is one test. Each dot is one time you ran it, with the newest on the right. The dashed line is the score it needs.</p>
+<section id="what-the-verdict-means">
+<h2>What the verdict means<a class="headerlink" href="#what-the-verdict-means" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Verdict</p></th>
+<th class="head"><p>What it means</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Failed 2 times in a row</strong></p></td>
+<td><p>It used to pass</p></td>
+<td><p>Click the first red diamond. What did you change just before it?</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>The last run could not finish</strong></p></td>
+<td><p>The simulator or your code stopped, so there is no score</p></td>
+<td><p>Read the message under the graph</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Slipping: 91% lately, 98% before</strong></p></td>
+<td><p>It passes, but its last three runs lost 3 points or more</p></td>
+<td><p>Point at the newest dots to see what costs points now</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Steady at 98%</strong></p></td>
+<td><p>Nothing to do</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Passing, after 2 runs</strong></p></td>
+<td><p>Too few runs to compare</p></td>
+<td><p>Run it a few more times</p></td>
+</tr>
+</tbody>
+</table>
+<p>Tests that need a look come first.</p>
+</section>
+<section id="what-to-take-away">
+<h2>What to take away<a class="headerlink" href="#what-to-take-away" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Look at when the line drops, not only at how far.</strong> The time under the graph tells you which change to look at.</p></li>
+<li><p><strong>One low dot can be chance.</strong> A simulation is not exactly the same each time. That is why the verdict looks at three runs.</p></li>
+<li><p><strong>Gazebo and MuJoCo have a line each.</strong> They score a little differently, so Crucible never compares one with the other.</p></li>
+</ul>
+</section>
+<section id="see-what-happened-in-a-run">
+<h2>See what happened in a run<a class="headerlink" href="#see-what-happened-in-a-run" title="Link to this heading"></a></h2>
+<p>Point at a dot to see its score and what cost points. Click it to open that run in <a class="reference internal" href="log-analysis.html"><span class="std std-doc">Log Analysis</span></a>.</p>
+<p>A hollow circle is a run without a score.</p>
+</section>
+<section id="where-the-scores-come-from">
+<h2>Where the scores come from<a class="headerlink" href="#where-the-scores-come-from" title="Link to this heading"></a></h2>
+<p>Every run leaves a folder in <code class="docutils literal notranslate"><span class="pre">.crucible/results</span></code>. Crucible reads those, up to 50 runs for each test. To forget a run, delete its folder. Scores from another computer or from CI appear too if you copy their folders there.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="startup.html" class="btn btn-neutral float-left" title="Reading Startup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="log-analysis.html" class="btn btn-neutral float-right" title="Reading Log Analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
